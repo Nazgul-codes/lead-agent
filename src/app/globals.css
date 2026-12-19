@@ -20,19 +20,7 @@ body {
   position: relative;
 }
 
-/* Faint drifting grid plus two soft glows: reads as "a live system", stays out of the way. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 85%);
-  animation: grid-drift 24s linear infinite;
-}
+/* The animated contour map is drawn by <TopoBackground />; these two soft glows sit above it. */
 body::after {
   content: "";
   position: fixed;
@@ -44,11 +32,6 @@ body::after {
     radial-gradient(500px 300px at 90% 0%, rgba(167, 139, 250, 0.12), transparent 70%);
 }
 
-@keyframes grid-drift {
-  to {
-    background-position: 48px 48px;
-  }
-}
 @keyframes scan {
   0% {
     transform: translateX(-100%);

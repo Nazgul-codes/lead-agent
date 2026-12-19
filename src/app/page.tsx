@@ -105,7 +105,7 @@ function StatusBar() {
         <span className="flex items-center gap-2">
           <span className="live-dot" />
           <span className="text-slate-300">AGENT ONLINE</span>
-          <span className="hidden sm:inline">· claude-opus-5-5 · places-api · 3 workers</span>
+          <span className="hidden sm:inline">· haiku-5-5 research · opus-5-5 reports · 3 workers</span>
         </span>
         <span className="tabular-nums">{time} UTC</span>
       </div>

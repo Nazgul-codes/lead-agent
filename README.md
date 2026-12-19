@@ -15,8 +15,9 @@ restaurants, health, home services and more.
 **Live demo:** [lead-agent-liard-seven.vercel.app](https://lead-agent-liard-seven.vercel.app/).
 Running live research needs an access code (to protect API spend); ask me for one.
 
-> **Measured, not just demoed:** 99.2% fact accuracy across 20 real businesses × 2 runs, and 96.3%
-> report quality from a separate judge model. See [Evals](#evals).
+> **Measured, not just demoed:** 100% fact accuracy across 20 real businesses × 2 runs on Claude Haiku 5.5,
+> after an eval showed it could replace Opus for research at **~1/40th the cost** ($0.0013 per lead).
+> 96.3% report quality from a separate judge model. See [Evals](#evals).
 
 <!-- Screenshot / GIF: docs/demo.gif -->
 
@@ -33,7 +34,7 @@ Running live research needs an access code (to protect API spend); ask me for on
 | **Pipeline** | New → Contacted → Replied → Won/Lost board with notes, saved in the browser |
 | **Cost meter** | Real Claude spend per lead and per report, computed from token usage |
 
-Typical cost: **about $0.05 per lead** and **$0.10-0.15 per report** (Claude Opus 5.5).
+Typical cost: **about $0.002 per lead** (Claude Haiku 5.5) and **$0.10-0.15 per report** (Claude Opus 5.5).
 
 ## How it works
 
@@ -87,6 +88,21 @@ answer key was **built by reading each site independently of the agent** and spo
 | **Facts correct** (7 fields × 40 runs) | 97.1% | **99.2%** |
 | Phone / email / street address | 95% / 95% / 94% | **100% / 100% / 100%** |
 | Fit-score spread between runs | 2.8 pts | 3.2 pts |
+
+**Model swap: Opus 5.5 → Haiku 5.5.** Same eval, same answer key. The first Haiku run scored 97.1%;
+reading every failure by hand found two real issues (multi-location businesses got two phone numbers in
+one field or no address, and a page-picking regression from making the app industry-neutral) plus one
+grader false negative ("Southeast Division Street" vs "SE Division"). After fixing them:
+
+| | Opus 5.5 | Haiku 5.5 |
+|---|---|---|
+| **Facts correct** (40 runs) | 99.2% | **100%** |
+| Cost per lead | $0.052 | **$0.0013** |
+| Median time per lead | ~11s | **5.4s** |
+| Fit-score spread between runs | 3.2 pts | 7.9 pts |
+
+Caveats: the fixes were tuned on these same 20 businesses, and Haiku's fit scores vary more between runs.
+Fine for ranking leads; the report, which needs more judgment, stays on Opus.
 
 ### 2. Report quality (judge model)
 Every recommendation is graded by a **different model** (Claude Sonnet 5.5) against the exact page

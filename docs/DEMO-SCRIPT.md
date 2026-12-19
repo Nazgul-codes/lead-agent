@@ -38,7 +38,7 @@ Contact & booking → Services and prices.
 > their own site. Phone, email, address, prices, whether they take bookings online: all pulled into
 > structured fields, and nothing's invented. If it's not on the site, the field stays empty."
 
-**Point out:** open **Run details** → the agent timeline and the cost of this lead (about $0.05).
+**Point out:** open **Run details** → the agent timeline and the cost of this lead (a fraction of a cent).
 
 ## 4. The AI Opportunity Report (1:20-1:50)
 **Screen:** click **Generate report**. While it runs (~40 s), cut ahead in editing. Scroll the report:
@@ -72,7 +72,7 @@ Contacted, type a short note.
 
 **Editing tips**
 - Speed up the waiting parts 2-4x, and cut the report wait entirely.
-- Add a caption with the cost when it appears ("$0.05 per lead") so viewers can't miss it.
+- Add a caption with the cost when it appears ("$0.002 per lead") so viewers can't miss it.
 - Export at 1080p. Upload to YouTube as **Unlisted**, then link it at the top of the README and in
   job applications.
 - Keep your name out of the video and the URL if you don't want it public: the voiceover and the app

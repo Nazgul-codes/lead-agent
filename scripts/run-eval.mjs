@@ -71,7 +71,11 @@ const digits = (s) => {
   return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
 };
 const normEmail = (s) => String(s ?? "").toLowerCase().trim();
-const norm = (s) => String(s ?? "").toLowerCase().replace(/[.,]/g, "").replace(/\s+/g, " ").trim();
+// Street directions and suffixes compare in short form: "Southeast Division Street" = "SE Division St".
+const STREET_WORDS = { north: "n", south: "s", east: "e", west: "w", northeast: "ne", northwest: "nw", southeast: "se", southwest: "sw", street: "st", avenue: "ave", road: "rd", boulevard: "blvd", drive: "dr", lane: "ln", highway: "hwy" };
+const norm = (s) =>
+  String(s ?? "").toLowerCase().replace(/[.,]/g, "").replace(/\s+/g, " ").trim()
+    .split(" ").map((w) => STREET_WORDS[w] ?? w).join(" ");
 
 const TYPE_KEYWORDS = {
   groomer: ["groom"],

@@ -141,7 +141,7 @@ export function MarketSearch({ offer }: { offer: string }) {
               {ex}
             </button>
           ))}
-          <span className="ml-auto font-mono text-[11px] text-slate-500">≈ $0.03–0.10 per business</span>
+          <span className="ml-auto font-mono text-[11px] text-slate-500">≈ $0.002 per business</span>
         </div>
       </form>
 

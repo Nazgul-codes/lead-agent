@@ -13,7 +13,7 @@ export const LeadSchema = z.object({
   streetAddress: z
     .string()
     .nullable()
-    .describe("Full street address exactly as written (street, city, state, ZIP), or null if not stated"),
+    .describe("Full street address exactly as written (street, city, state, ZIP), or null if not stated. If there are several locations, give the first or main location's address; do not leave it null just because there is more than one"),
   location: z.string().nullable().describe("City and state/region if stated, else null"),
   services: z
     .array(
@@ -33,8 +33,8 @@ export const LeadSchema = z.object({
     method: z.string().nullable().describe("How booking works, e.g. 'Calendly booking link', 'call or text only'"),
   }),
   contact: z.object({
-    phone: z.string().nullable(),
-    email: z.string().nullable(),
+    phone: z.string().nullable().describe("One phone number. If there are several locations, the first or main location's number only"),
+    email: z.string().nullable().describe("One email address. If several are listed, the main or first one only"),
     contactFormUrl: z.string().nullable(),
   }),
   socialProfiles: z

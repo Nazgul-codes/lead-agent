@@ -226,6 +226,23 @@ function htmlToPage(url: URL, html: string): { page: FetchedPage; links: URL[] }
   };
 }
 
+// Top-level pages that rarely hold facts about the business.
+const SKIP_PAGE = /^\/(blog|news|posts?|articles?|cart|checkout|shop|store|login|log-in|sign-?in|account|privacy|terms|legal|careers|jobs|faq|gallery|photos|reviews|testimonials|search|tag|category|feed)\b/i;
+
+/**
+ * Lower is better; -1 means skip. Known page types (contact, pricing, booking...) come first.
+ * Then any other top-level menu page such as /daycare, /cleanings or /drain-repair: industries name
+ * their service pages differently, so the hint list alone misses them.
+ */
+function linkRank(url: URL): number {
+  const path = url.pathname.toLowerCase();
+  const hint = USEFUL_LINK_HINTS.findIndex((h) => path.includes(h));
+  if (hint !== -1) return hint;
+  const segments = path.split("/").filter(Boolean);
+  if (segments.length === 1 && !SKIP_PAGE.test(path)) return USEFUL_LINK_HINTS.length;
+  return -1;
+}
+
 /** Fetch a business homepage plus up to 3 of its most useful internal pages. */
 export async function fetchSite(startUrl: string, onStep: StepReporter = () => {}): Promise<SiteSnapshot> {
   const normalized = /^https?:\/\//i.test(startUrl) ? startUrl : `https://${startUrl}`;
@@ -249,12 +266,12 @@ export async function fetchSite(startUrl: string, onStep: StepReporter = () => {
   const seen = new Set([home.url.toString(), first.toString()]);
   const candidates = links
     .filter((l) => !seen.has(l.toString()) && !/\.(pdf|jpe?g|png|gif|webp|zip)$/i.test(l.pathname))
-    .map((l) => ({ url: l, rank: USEFUL_LINK_HINTS.findIndex((h) => l.pathname.toLowerCase().includes(h)) }))
+    .map((l, order) => ({ url: l, order, rank: linkRank(l) }))
     .filter((c) => c.rank !== -1)
-    .sort((a, b) => a.rank - b.rank);
+    .sort((a, b) => a.rank - b.rank || a.order - b.order);
   onStep(
     candidates.length
-      ? `Found ${new Set(candidates.map((c) => c.url.pathname)).size} useful-looking pages; reading up to ${MAX_EXTRA_PAGES}`
+      ? `Found ${new Set(candidates.map((c) => c.url.pathname)).size} candidate pages; reading up to ${MAX_EXTRA_PAGES}`
       : "No services, pricing or contact pages linked; using the homepage only",
   );
 

@@ -135,3 +135,26 @@ The agent's schema now uses the answer key's rule: a booking request or enrollme
 link or a reservations portal counts as online booking. Re-checked on 6 businesses, both yes and no cases
 (Noble Beast, Black Dog, TLC, Mother Pupper, Pet Paradise, Dog Days): **6/6 at 100%**, including
 Noble Beast, the last remaining fact miss.
+
+## Model swap: Opus 5.5 → Haiku 5.5 (lead extraction)
+
+Same 20 businesses × 2 runs, same answer key. Results in `.claude/hillclimb/lead-facts/haiku` and `haiku-v2`.
+
+| Run | Facts correct | Cost (40 runs) | Median latency |
+|---|---|---|---|
+| Opus 5.5 (v1) | 99.2% | $2.07 | ~11s |
+| Haiku 5.5, first run | 97.1% | $0.05 | 5.9s |
+| Haiku 5.5, after fixes | **100%** | $0.05 | 5.4s |
+
+Every failure in the first Haiku run was read by hand:
+- **Multi-location businesses** (Mother Pupper, As The Fur Flies): Haiku put both locations' phone numbers
+  or emails into one field, or left the street address null rather than choose. Fix: schema descriptions now
+  ask for the main location's value, one per field.
+- **Page-picking regression** (found in the pilot): after the industry-neutral rewrite, the site reader no
+  longer opened `/daycare`, so prices were missed. Fix: after known page types, fall back to the site's other
+  top-level menu pages (skipping blog, cart, legal and similar).
+- **Grader false negative** (Dog Days): "Southeast Division Street" was marked wrong against "SE Division".
+  Fix: the grader compares street directions and suffixes in short form.
+
+Caveats: the fixes were tuned on this set, so 100% is an upper bound for unseen sites. Fit scores vary more
+on Haiku (7.9-point average spread between runs vs 3.2 on Opus). Reports stay on Opus 5.5.

@@ -1,0 +1,22 @@
+[
+  { "id": "black-dog", "name": "Black Dog Grooming Salon", "city": "Columbus, OH", "type": "groomer", "website": "https://blackdogcolumbus.com/", "tags": ["groomer", "one-page site", "solo owner"] },
+  { "id": "tlc-clintonville", "name": "TLC Grooming Clintonville", "city": "Columbus, OH", "type": "groomer", "website": "https://tlcgroomingclintonville.com/", "tags": ["groomer", "phone-only booking", "no prices"] },
+  { "id": "fluff-n-buff", "name": "Fluff 'n' Buff Dog Grooming", "city": "Austin, TX", "type": "groomer", "website": "https://booking.moego.pet/ol/landing?name=FluffnBuffDogGrooming", "tags": ["groomer", "tricky: website is a booking platform page"] },
+  { "id": "as-the-fur-flies", "name": "As the Fur Flies", "city": "Austin, TX", "type": "groomer", "website": "http://www.asthefurfliesaustin.com/", "tags": ["groomer"] },
+  { "id": "fresh-paws", "name": "Fresh Paws Grooming", "city": "Austin, TX", "type": "groomer", "website": "https://freshpawsg.com/", "tags": ["groomer"] },
+  { "id": "barkin-creek-lamar", "name": "Barkin' Creek Dog Grooming & Treats - South Lamar", "city": "Austin, TX", "type": "groomer", "website": "https://barkincreek.com/locations/lamar/", "tags": ["groomer", "tricky: one location of a small chain"] },
+  { "id": "chill-out", "name": "Chill Out Dog Training", "city": "Denver, CO", "type": "trainer", "website": "https://chilloutdogtraining.com/", "tags": ["trainer"] },
+  { "id": "noble-beast", "name": "Noble Beast Dog Training", "city": "Denver, CO", "type": "trainer", "website": "http://noblebeastdogtraining.com/", "tags": ["trainer", "large independent"] },
+  { "id": "front-range-k9", "name": "Front Range K9 Academy", "city": "Denver, CO", "type": "trainer", "website": "http://www.k9counselor.com/", "tags": ["trainer", "tricky: domain differs from business name"] },
+  { "id": "charlotte-kennels", "name": "Charlotte Kennels", "city": "Charlotte, NC", "type": "boarding", "website": "http://www.charlottekennels.com/", "tags": ["boarding"] },
+  { "id": "laurel-oak", "name": "Laurel Oak Farm Dog Kennel", "city": "Charlotte, NC", "type": "boarding", "website": "http://www.laureloakfarm.net/", "tags": ["boarding", "likely older site"] },
+  { "id": "bellhound", "name": "The Bellhound Hotel", "city": "Charlotte, NC", "type": "boarding", "website": "https://thebellhoundhotel.com/", "tags": ["boarding", "newer business"] },
+  { "id": "pet-paradise", "name": "Pet Paradise Charlotte", "city": "Charlotte, NC", "type": "boarding", "website": "https://www.petparadise.com/charlotte-airport.htm", "tags": ["boarding", "tricky: national chain, should score low"] },
+  { "id": "dog-days-pdx", "name": "Dog Days", "city": "Portland, OR", "type": "daycare", "website": "http://www.dogdaysportland.com/", "tags": ["daycare"] },
+  { "id": "woof-tastic", "name": "Woof-Tastic Playhouse", "city": "Portland, OR", "type": "daycare", "website": "http://woof-tasticplayhouse.com/", "tags": ["daycare"] },
+  { "id": "mother-pupper", "name": "Mother Pupper - Alberta", "city": "Portland, OR", "type": "daycare", "website": "http://motherpupperpdx.com/", "tags": ["daycare", "small"] },
+  { "id": "paws-r-us-phoenix", "name": "Paws R Us In-Home Mobile Grooming", "city": "Phoenix, AZ", "type": "mobile groomer", "website": "https://pawsrusmobile.com/phoenixpage", "tags": ["mobile groomer", "tricky: city sub-page, no storefront address"] },
+  { "id": "bell-cat", "name": "Bell Cat Grooming", "city": "Minneapolis, MN", "type": "cat groomer", "website": "http://www.bellthecatgrooming.com/", "tags": ["cat groomer", "very small (16 reviews)"] },
+  { "id": "purrr", "name": "Purrr Luxury Cat Grooming", "city": "Minneapolis, MN", "type": "cat groomer", "website": "https://purrrcatgrooming.com/", "tags": ["cat groomer", "premium"] },
+  { "id": "south-tampa-walking", "name": "South Tampa Dog Walking & Pet Sitting", "city": "Tampa, FL", "type": "sitter/walker", "website": "http://www.southtampadogwalking.com/", "tags": ["sitter/walker", "service-area business"] }
+]

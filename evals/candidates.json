@@ -1,0 +1,442 @@
+[
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "Barkin' Creek Dog Grooming & Treats - South Lamar",
+    "website": "https://barkincreek.com/locations/lamar/?utm_source=gmb&utm_medium=organic",
+    "address": "2153 S Lamar Blvd, Austin, TX 78704, USA",
+    "phone": "(512) 982-6700",
+    "rating": 4.8,
+    "reviews": 468,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "Woof Gang Bakery & Grooming Austin",
+    "website": "http://woofgangbakery.com/austin",
+    "address": "1204 N Lamar Blvd, Austin, TX 78703, USA",
+    "phone": "(512) 391-9663",
+    "rating": 4.8,
+    "reviews": 289,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "Fluff ‘n’ Buff Dog Grooming",
+    "website": "https://booking.moego.pet/ol/landing?name=FluffnBuffDogGrooming",
+    "address": "2715 Rogge Ln, Austin, TX 78723, USA",
+    "phone": "(512) 730-0571",
+    "rating": 4.9,
+    "reviews": 216,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "Barkin' Creek Dog Grooming & Treats - Domain NORTHSIDE",
+    "website": "https://barkincreek.com/locations/rainey/?utm_source=gmb&utm_medium=organic",
+    "address": "3200 Palm Way Ste 142, Austin, TX 78758, USA",
+    "phone": "(512) 534-3200",
+    "rating": 4.7,
+    "reviews": 434,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "As the Fur Flies",
+    "website": "http://www.asthefurfliesaustin.com/",
+    "address": "730 W Stassney Ln Ste 149, Austin, TX 78745, USA",
+    "phone": "(512) 502-5112",
+    "rating": 4.7,
+    "reviews": 274,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "FRESH PAWS GROOMING",
+    "website": "https://freshpawsg.com/",
+    "address": "1210 E Cesar Chavez St, Austin, TX 78702, USA",
+    "phone": "(512) 569-6011",
+    "rating": 4.9,
+    "reviews": 113,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "Barkin' Creek Dog Grooming & Treats - Zilker",
+    "website": "https://barkincreek.com/locations/zilker/?utm_source=gmb&utm_medium=organic",
+    "address": "1218 Barton Hills Dr, Austin, TX 78704, USA",
+    "phone": "(512) 592-3100",
+    "rating": 4.9,
+    "reviews": 162,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog groomer in Austin, TX",
+    "name": "Lobo Austin, LLC",
+    "website": "http://www.lobo.pet/",
+    "address": "1507 Nueces St, Austin, TX 78701, USA",
+    "phone": "(512) 316-6800",
+    "rating": 5,
+    "reviews": 88,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Pavlov Dog Training - Denver",
+    "website": "http://www.pavlovdogtraining.com/",
+    "address": "1295 S Jason St, Denver, CO 80223, USA",
+    "phone": "(207) 200-1152",
+    "rating": 5,
+    "reviews": 1506,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Art of the Dog Canine Academy",
+    "website": "https://aodk9.com/denver/",
+    "address": "1124 S Kalamath St, Denver, CO 80223, USA",
+    "phone": "(720) 710-9107",
+    "rating": 5,
+    "reviews": 693,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Chill Out Dog Training",
+    "website": "https://chilloutdogtraining.com/",
+    "address": "1316 29th St #101, Denver, CO 80205, USA",
+    "phone": "(303) 390-1025",
+    "rating": 5,
+    "reviews": 288,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Noble Beast Dog Training",
+    "website": "http://noblebeastdogtraining.com/",
+    "address": "4335 Vine St, Denver, CO 80216, USA",
+    "phone": "(303) 500-7988",
+    "rating": 4.7,
+    "reviews": 835,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "All Dogs Unleashed Dog Training Denver",
+    "website": "https://alldogsunleashed.com/denver/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+    "address": "2301 Blake St, Denver, CO 80205, USA",
+    "phone": "(983) 955-0004",
+    "rating": 4.9,
+    "reviews": 250,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Ancillary K9 Dog Training",
+    "website": "https://www.ancillaryk9.com/",
+    "address": "3773 Cherry Creek N Dr East Tower, Ste 801, Ofc 816, Denver, CO 80209, USA",
+    "phone": "(720) 239-2424",
+    "rating": 4.9,
+    "reviews": 187,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Tails Trails and Training",
+    "website": "https://www.tailstrailstraining.com/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile",
+    "address": "2393 S Olive St, Denver, CO 80224, USA",
+    "phone": "(720) 782-6367",
+    "rating": 5,
+    "reviews": 128,
+    "type": "service"
+  },
+  {
+    "query": "dog trainer in Denver, CO",
+    "name": "Front Range K9 Academy",
+    "website": "http://www.k9counselor.com/",
+    "address": "6729 W 44th Ave, Wheat Ridge, CO 80033, USA",
+    "phone": "(720) 839-1102",
+    "rating": 5,
+    "reviews": 184,
+    "type": "service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Charlotte Kennels",
+    "website": "http://www.charlottekennels.com/",
+    "address": "5000 Sardis Dr, Indian Trail, NC 28079, USA",
+    "phone": "(704) 821-1318",
+    "rating": 4.9,
+    "reviews": 308,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Pet Paradise Charlotte",
+    "website": "https://www.petparadise.com/charlotte-airport.htm",
+    "address": "2919 Boyer St, Charlotte, NC 28208, USA",
+    "phone": "(704) 393-3647",
+    "rating": 4.5,
+    "reviews": 916,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Animal People Dog Boarding & Day Care",
+    "website": "https://animalpeoplecompany.com/",
+    "address": "2908 Rozzelles Ferry Rd, Charlotte, NC 28208, USA",
+    "phone": "(980) 272-6067",
+    "rating": 4.9,
+    "reviews": 144,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Laurel Oak Farm Dog Kennel",
+    "website": "http://www.laureloakfarm.net/",
+    "address": "16219 Youngblood Rd, Charlotte, NC 28278, USA",
+    "phone": "(980) 859-7935",
+    "rating": 4.6,
+    "reviews": 105,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Bed and Bark",
+    "website": "http://www.bedandbark.com/",
+    "address": "1020 Kemble St, Waxhaw, NC 28173, USA",
+    "phone": "(704) 862-4942",
+    "rating": 4.8,
+    "reviews": 388,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Hounds Town Charlotte - NoDa",
+    "website": "https://houndstownusa.com/locations/charlotte-noda/?utm_source=google&utm_medium=map&utm_id=charlotte-noda",
+    "address": "117 W 29th St, Charlotte, NC 28206, USA",
+    "phone": "(704) 870-7096",
+    "rating": 4.9,
+    "reviews": 145,
+    "type": "pet_care"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "The Bellhound Hotel",
+    "website": "https://thebellhoundhotel.com/",
+    "address": "509 Scholtz Rd, Charlotte, NC 28217, USA",
+    "phone": "(980) 207-0563",
+    "rating": 5,
+    "reviews": 32,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "dog boarding kennel in Charlotte, NC",
+    "name": "Pet Palace - South Charlotte",
+    "website": "https://www.petpalaceresort.com/locations/pet-palace-charlotte-south/?utm_medium=organic&utm_source=googlemybusiness",
+    "address": "10608 Nations Ford Rd, Charlotte, NC 28273, USA",
+    "phone": "(704) 908-6017",
+    "rating": 4.7,
+    "reviews": 223,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "BarkZone Dog Daycare & Boarding",
+    "website": "https://www.barkzone.com/locations/montavilla",
+    "address": "8805 SE Stark St, Portland, OR 97216, USA",
+    "phone": "(503) 477-7334",
+    "rating": 4.7,
+    "reviews": 352,
+    "type": "pet_care"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "Dog Days",
+    "website": "http://www.dogdaysportland.com/",
+    "address": "2215 SE Division St, Portland, OR 97202, USA",
+    "phone": "(503) 894-9950",
+    "rating": 4.6,
+    "reviews": 97,
+    "type": "pet_care"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "Woof-Tastic Playhouse",
+    "website": "http://woof-tasticplayhouse.com/",
+    "address": "700 SE 106th Ave, Portland, OR 97216, USA",
+    "phone": "(503) 384-2446",
+    "rating": 4.8,
+    "reviews": 277,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "Reynolds Pet Resort - Portland",
+    "website": "https://reynoldsdogresort.com/location/north-portland/?utm_source=GBP_ReynoldsPetResort-Portland&utm_medium=organic",
+    "address": "7427 N Curtis Ave, Portland, OR 97217, USA",
+    "phone": "(503) 303-8236",
+    "rating": 4.8,
+    "reviews": 209,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "Mother Pupper - Alberta",
+    "website": "http://motherpupperpdx.com/",
+    "address": "1215 NE Alberta St, Portland, OR 97211, USA",
+    "phone": "(503) 288-4462",
+    "rating": 4.9,
+    "reviews": 81,
+    "type": "pet_care"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "DogConnectionPDX Daycare & Boarding",
+    "website": "http://dcpdxdog.com/",
+    "address": "7515 N Mississippi Ave, Portland, OR 97217, USA",
+    "phone": "(503) 719-6171",
+    "rating": 4.9,
+    "reviews": 246,
+    "type": "pet_boarding_service"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "Rose City Dogs - Broadway",
+    "website": "https://www.rosecitydogs.com/",
+    "address": "2916 NE Broadway, Portland, OR 97232, USA",
+    "phone": "(971) 409-4607",
+    "rating": 4.9,
+    "reviews": 149,
+    "type": "pet_care"
+  },
+  {
+    "query": "doggy daycare in Portland, OR",
+    "name": "Dogtopia of North Portland",
+    "website": "https://www.dogtopia.com/oregon-portland-north/dog-daycare/",
+    "address": "4636 N Albina Ave, Portland, OR 97217, USA",
+    "phone": "(971) 415-6488",
+    "rating": 4.9,
+    "reviews": 58,
+    "type": "pet_care"
+  },
+  {
+    "query": "mobile dog grooming in Phoenix, AZ",
+    "name": "Paws R Us In-Home Mobile Grooming",
+    "website": "https://pawsrusmobile.com/scottsdale",
+    "address": "3845 E Greenway Rd, Phoenix, AZ 85032, USA",
+    "phone": "(480) 744-4034",
+    "rating": 5,
+    "reviews": 55,
+    "type": "pet_care"
+  },
+  {
+    "query": "mobile dog grooming in Phoenix, AZ",
+    "name": "Paws R Us In-Home Mobile Grooming",
+    "website": "https://pawsrusmobile.com/glendale",
+    "address": "6451 W Bell Rd #2081, Glendale, AZ 85308, USA",
+    "phone": "(480) 744-4225",
+    "rating": 5,
+    "reviews": 111,
+    "type": "pet_care"
+  },
+  {
+    "query": "mobile dog grooming in Phoenix, AZ",
+    "name": "Paws R Us In-Home Mobile Grooming",
+    "website": "https://pawsrusmobile.com/phoenixpage",
+    "address": "2240 N 21st Ave, Phoenix, AZ 85009, USA",
+    "phone": "(480) 744-4507",
+    "rating": 5,
+    "reviews": 60,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "The Cat's Meow Grooming & Suites",
+    "website": "http://www.thecatsmeowgrooming.com/",
+    "address": "6410 Nicollet Ave, Richfield, MN 55423, USA",
+    "phone": "(952) 582-4429",
+    "rating": 4.8,
+    "reviews": 260,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "Bell Cat Grooming",
+    "website": "http://www.bellthecatgrooming.com/",
+    "address": "3508 35th Ave S, Minneapolis, MN 55406, USA",
+    "phone": "(715) 776-0016",
+    "rating": 5,
+    "reviews": 16,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "Bonnie's Royal Pet",
+    "website": "http://royalpetbeautyshop.com/",
+    "address": "3019 Lyndale Ave S, Minneapolis, MN 55408, USA",
+    "phone": "(612) 822-1655",
+    "rating": 4.6,
+    "reviews": 336,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "Tails of Persia Pet Spa",
+    "website": "http://tailsofpersia.com/",
+    "address": "2501 37th Ave NE, Minneapolis, MN 55421, USA",
+    "phone": "(612) 208-7738",
+    "rating": 4.9,
+    "reviews": 163,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "Sunshine Pet Spa",
+    "website": "http://www.thesunshinegroomer.com/Contact",
+    "address": "339 22nd Ave NE, Minneapolis, MN 55418, USA",
+    "phone": "(320) 828-2350",
+    "rating": 5,
+    "reviews": 36,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "K-9 & Kitty Kutters MPLS",
+    "website": "http://www.k9andkittykutters.com/",
+    "address": "3457 Bloomington Ave, Minneapolis, MN 55407, USA",
+    "phone": "(612) 208-0666",
+    "rating": 4.7,
+    "reviews": 188,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "Purrr Luxury Cat Grooming",
+    "website": "https://purrrcatgrooming.com/",
+    "address": "197 7th St E, St Paul, MN 55101, USA",
+    "phone": "(651) 356-6326",
+    "rating": 4.9,
+    "reviews": 111,
+    "type": "pet_care"
+  },
+  {
+    "query": "cat groomer in Minneapolis, MN",
+    "name": "For the Love of Cats",
+    "website": "https://catgroomers.net/",
+    "address": "13370 Stanton Dr, Minnetonka, MN 55305, USA",
+    "phone": "(952) 237-1896",
+    "rating": 5,
+    "reviews": 46,
+    "type": "pet_care"
+  },
+  {
+    "query": "pet sitter dog walker in Tampa, FL",
+    "name": "South Tampa Dog Walking & Pet Sitting",
+    "website": "http://www.southtampadogwalking.com/",
+    "address": "5406 S Sellas St, Tampa, FL 33611, USA",
+    "phone": "(813) 839-9642",
+    "rating": 5,
+    "reviews": 76,
+    "type": "pet_care"
+  }
+]

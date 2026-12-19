@@ -1,0 +1,135 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import type { ResearchResult } from "./schema";
+import type { ReportResult } from "./reportSchema";
+
+/**
+ * Pipeline + spend tracking, saved in the browser (localStorage).
+ * No server database needed, so the deployed demo works with zero setup.
+ */
+
+export const STAGES = ["new", "contacted", "replied", "won", "lost"] as const;
+export type Stage = (typeof STAGES)[number];
+export const STAGE_LABELS: Record<Stage, string> = {
+  new: "New",
+  contacted: "Contacted",
+  replied: "Replied",
+  won: "Won",
+  lost: "Lost",
+};
+
+export type PipelineItem = {
+  key: string;
+  result: ResearchResult;
+  report: ReportResult | null;
+  stage: Stage;
+  notes: string;
+  addedAt: number;
+  updatedAt: number;
+};
+
+export type Spend = { leads: number; reports: number; costUsd: number };
+
+type State = { items: Record<string, PipelineItem>; spend: Spend };
+
+const STORAGE_KEY = "lead-agent:v1";
+const EMPTY: State = { items: {}, spend: { leads: 0, reports: 0, costUsd: 0 } };
+
+let cache: State | null = null;
+const listeners = new Set<() => void>();
+
+function read(): State {
+  if (cache) return cache;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    cache = raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY;
+  } catch {
+    cache = EMPTY;
+  }
+  return cache!;
+}
+
+function write(next: State) {
+  cache = next;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    /* storage full or blocked: keep in memory */
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) {
+      cache = null;
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function usePipelineState(): State {
+  return useSyncExternalStore(subscribe, read, () => EMPTY);
+}
+
+/** One pipeline entry per website. */
+export function leadKey(result: ResearchResult): string {
+  try {
+    return new URL(result.website).hostname.replace(/^www\./, "");
+  } catch {
+    return result.website;
+  }
+}
+
+export function addToPipeline(result: ResearchResult, report?: ReportResult | null) {
+  const state = read();
+  const key = leadKey(result);
+  const existing = state.items[key];
+  const now = Date.now();
+  write({
+    ...state,
+    items: {
+      ...state.items,
+      [key]: existing
+        ? { ...existing, result, report: report ?? existing.report, updatedAt: now }
+        : { key, result, report: report ?? null, stage: "new", notes: "", addedAt: now, updatedAt: now },
+    },
+  });
+}
+
+export function updateItem(key: string, patch: Partial<Pick<PipelineItem, "stage" | "notes" | "report">>) {
+  const state = read();
+  const item = state.items[key];
+  if (!item) return;
+  write({ ...state, items: { ...state.items, [key]: { ...item, ...patch, updatedAt: Date.now() } } });
+}
+
+export function removeItem(key: string) {
+  const state = read();
+  const items = { ...state.items };
+  delete items[key];
+  write({ ...state, items });
+}
+
+export function recordSpend(kind: "lead" | "report", costUsd: number) {
+  const state = read();
+  write({
+    ...state,
+    spend: {
+      leads: state.spend.leads + (kind === "lead" ? 1 : 0),
+      reports: state.spend.reports + (kind === "report" ? 1 : 0),
+      costUsd: state.spend.costUsd + costUsd,
+    },
+  });
+}
+
+export function resetSpend() {
+  write({ ...read(), spend: EMPTY.spend });
+}

@@ -1,0 +1,137 @@
+# Eval results: lead fact accuracy
+
+**What's measured:** whether the agent correctly pulls 7 facts from a pet business's website
+(phone, email, online booking yes/no, prices listed yes/no, street address, city, business type),
+graded against a hand-checked answer key (`answer-key.md`). Website only: no Google data is passed in.
+
+**Test set:** 20 real businesses, 7 cities, 7 business types, 5 deliberately tricky cases
+(`cases.md`). Each business is run twice.
+
+**Runner:** `node scripts/run-eval.mjs` (drives the app's real `/api/research` endpoint).
+
+## Baseline: 2026-12-19
+
+| Metric | Result |
+|---|---|
+| **Facts correct** | **97.1%** (±3.0 pts, 95% CI) over 40 runs |
+| Phone | 38/40 (95%) |
+| Email | 38/40 (95%) |
+| Online booking | 32/34 (94%) |
+| Prices listed | 32/32 (100%) |
+| Street address | 34/36 (94%) |
+| City | 38/38 (100%) |
+| Business type | 40/40 (100%) |
+| Fit-score consistency | average 2.8-point spread between runs (max 10) |
+| Cost | $2.10 total, $0.052 per run |
+| Speed | median 9.7 s per business |
+
+### Every miss, diagnosed
+
+| Business | Missed | Root cause | Fix |
+|---|---|---|---|
+| South Tampa Dog Walking | phone, email, address (both runs) | Page picker read `/service-area` (URL contains "service") instead of `/contact`. | Contact pages now ranked first. |
+| Mother Pupper | online booking (both runs) | "Book Now" button links to an outside booking app (pawpartner.com); only links with "book" in the URL were flagged. | Booking links now detected by button text and by known booking platforms (MoeGo, Gingr, PawPartner, Acuity, and others). |
+
+Both misses were consistent across runs. They were site-reading bugs, not reasoning errors.
+
+### v1 (after the fixes): 2026-12-19, full 20 x 2 re-run
+
+| Metric | Baseline | v1 |
+|---|---|---|
+| **Facts correct** | 97.1% | **99.2%** (±1.1) |
+| Phone | 95% | **100%** |
+| Email | 95% | **100%** |
+| Online booking | 94% | 94% |
+| Street address | 94% | **100%** |
+| Prices, city, type | 100% | 100% |
+| Fit-score spread between runs | 2.8 avg | 3.2 avg (max 12) |
+| Cost | $2.10 | $2.07 |
+
+Both fixes held, and no other business got worse on contact details. The one remaining miss is
+**Noble Beast's online booking, in both runs**. With contact pages now read first, the agent read
+/schedules, where classes have an "Interested in this Class" form and "staff follow up by email."
+The agent's schema defines online booking as "book online without calling", so it said no. The
+answer key counts a request form as yes. The miss comes from that definition gap, not from bad
+reading: the definition needs to be settled one way and used in both places.
+
+## Lessons from building the eval
+- **Answer keys have errors too.** In the pilot, the agent found TLC Grooming's street address
+  inside an embedded map; the independent read had marked it "none". The key was corrected.
+- **Graders have bugs too.** A text-cleanup step stripped dots from email addresses, failing correct
+  answers. Found by reading every failure instead of trusting the score.
+- **Unreadable sites are a good test.** Fluff 'n' Buff's site is a JavaScript booking page with no
+  readable text. The agent returned no phone, email or address and marked confidence "low",
+  rather than making anything up.
+
+---
+
+# Eval results: AI Opportunity Report quality
+
+**What's measured:** each recommendation in a generated report is graded by a separate judge model
+(Claude Sonnet 5.5; reports are written by Claude Opus 5.5) against the exact page text the writer saw:
+
+| Check | Pass means |
+|---|---|
+| Evidence real | The "what we saw" quotes and claims are on the site (yes = 1, partly = 0.5, no = 0) |
+| Not already solved | It doesn't recommend something the business already has |
+| Specific | It's tied to this business and wouldn't fit any pet business word for word |
+| Realistic numbers | Hours saved fit the business's size, and tool costs are plausible |
+
+**Test set:** the same 20 businesses, 1 report each. **Runner:** `node --env-file=.env.local scripts/run-report-eval.mjs`.
+
+## Baseline: 2026-12-19
+
+| Metric | Result |
+|---|---|
+| **Overall** | **95.9%** (±1.9 pts) across 82 recommendations |
+| Evidence real | 89.2% (no recommendation scored "no"; 17 were "partly") |
+| Not already solved | 100% |
+| Specific | 94.5% (5 marked generic) |
+| Realistic numbers | 100% |
+| Cost | $2.54 for 20 reports + grading ($0.127 each), median 42 s |
+
+9 of 20 reports were perfect. No report recommended something the business already had, and none had
+unrealistic numbers.
+
+### Patterns in what the judge marked down
+1. **Assumed problems stated as facts (most "partly" evidence).** The quotes are real, but the report
+   adds an unshown consequence, such as "calls go to voicemail", "clients miss confirmations" or
+   "cancellations leave suites empty." The judge is right: those are guesses.
+2. **Generic recommendations recur.** "Automated review requests" and "AI drafts your email replies"
+   account for all 5 "generic" marks.
+3. **A few small factual slips.** For example, an error message said to be "on every page" was on 3 pages.
+
+**Next prompt fix (not yet run):** have the report label unconfirmed consequences as questions
+("If calls go to voicemail after hours…") and move them to "Questions to confirm"; and drop
+review-request and email-drafting ideas unless the site shows a specific gap.
+
+## v1 prompt fix: 2026-12-19 (all 20 reports)
+
+The prompt now says: keep the evidence field to what the pages show, phrase unseen consequences as
+possibilities with a matching question for the owner, and only suggest review requests or AI email
+replies when the site shows a specific gap.
+
+| Check | Baseline | v1 |
+|---|---|---|
+| **Overall** | 95.9% | **96.3%** (±1.7) |
+| Evidence real | 89.2% | 88.6% |
+| Specific | 94.5% | **99.0%** |
+| Not already solved | 100% | 100% |
+| Realistic numbers | 100% | 97.5% |
+| Perfect reports | 9 / 20 | 9 / 20 |
+| Cost | $2.54 | $2.64 |
+
+- **Generic ideas: fixed.** Generic marks went from 5 to 1. The one left is "AI social captions" for Laurel Oak.
+- **Evidence: unchanged** (within noise). The kind of error changed: guesses stated as facts
+  ("calls go to voicemail") are gone, and what's left is small overstatement of what's on the pages
+  ("no price shown" when one is, "on every page"). The next fix to try is having the writer check each
+  claim against the page text before finishing.
+- **Realistic numbers dipped slightly.** Two recommendations had hours saved the judge called a stretch
+  (for example, 2-5 hours a week for a $10 add-on). Worth watching.
+- The prompt change is kept: a clear gain in specificity, and the other checks are within noise.
+
+## Online-booking definition aligned: 2026-12-19
+The agent's schema now uses the answer key's rule: a booking request or enrollment form, a booking-app
+link or a reservations portal counts as online booking. Re-checked on 6 businesses, both yes and no cases
+(Noble Beast, Black Dog, TLC, Mother Pupper, Pet Paradise, Dog Days): **6/6 at 100%**, including
+Noble Beast, the last remaining fact miss.

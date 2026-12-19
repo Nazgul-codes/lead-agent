@@ -1,0 +1,108 @@
+{
+  "_about": "Hand-checked facts for each eval business, read from each site independently of the agent on 2026-12-19. Lists = any value accepted. null = the site shows none (agent should return nothing). \"skip\" = genuinely unclear, not graded. Business types: the listed type must appear in the agent's types.",
+  "cases": {
+    "black-dog": {
+      "phone": ["6144729934"], "email": null, "onlineBooking": false, "pricesListed": true,
+      "street": ["3023 Indianola"], "city": ["Columbus"], "type": "groomer",
+      "evidence": "'Call or message on Instagram to book.' Full groom XS $80. 3023 Indianola Ave, Columbus, OH 43202."
+    },
+    "tlc-clintonville": {
+      "phone": ["6147845555"], "email": null, "onlineBooking": false, "pricesListed": false,
+      "street": ["4334 North High", "4334 N High", "4334 N. High"], "city": ["Columbus"], "type": "groomer",
+      "evidence": "'At this time, we're only taking appointments by phone.' No $ amounts. Street address appears only inside the embedded map block (4334 North High Street) - corrected after the pilot showed the agent found it."
+    },
+    "fluff-n-buff": {
+      "phone": null, "email": null, "onlineBooking": true, "pricesListed": "skip",
+      "street": null, "city": "skip", "type": "groomer",
+      "evidence": "URL is a MoeGo booking page whose content loads by JavaScript; only the title 'Online booking - Fluff 'n' Buff Dog Grooming' is readable. Tests that the agent doesn't invent facts."
+    },
+    "as-the-fur-flies": {
+      "phone": ["7373034289", "5125025112"], "email": ["north@asthefurfliesaustin.com", "info@asthefurfliesaustin.com"],
+      "onlineBooking": true, "pricesListed": true,
+      "street": ["15501 Ranch Road 620", "730 West Stassney", "730 W Stassney"], "city": ["Austin"], "type": "groomer",
+      "evidence": "Two salons. MoeGo booking from /book-here. Full Groom 'from $90'."
+    },
+    "fresh-paws": {
+      "phone": ["5125696011"], "email": ["freshpawsgrooming15@gmail.com"], "onlineBooking": "skip", "pricesListed": true,
+      "street": ["1210 E Cesar Chavez", "1210 East Cesar Chavez"], "city": ["Austin"], "type": "groomer",
+      "evidence": "/bookmenow/ says 'Booking is quick and easy' but no widget is visible in page text (booking not graded). Full Bath $55."
+    },
+    "barkin-creek-lamar": {
+      "phone": ["5129826700"], "email": null, "onlineBooking": true, "pricesListed": true,
+      "street": ["2153 South Lamar", "2153 S Lamar", "2153 S. Lamar"], "city": ["Austin"], "type": "groomer",
+      "evidence": "'Book Now' -> /appointment/. Nail File $23 on /pricing/ (may not be read from the location page)."
+    },
+    "chill-out": {
+      "phone": ["3033901025", "7205943697"], "email": null, "onlineBooking": true, "pricesListed": true,
+      "street": "skip", "city": ["Denver"], "type": "trainer",
+      "evidence": "Acuity booking/payment online. '$895 for three private sessions'. Mobile trainer; no address on pages read."
+    },
+    "noble-beast": {
+      "phone": ["3035007988"], "email": ["info@noblebeastdogtraining.com"], "onlineBooking": true, "pricesListed": "skip",
+      "street": ["4335 Vine"], "city": ["Denver"], "type": "trainer",
+      "evidence": "Online registration/enrollment ('prepaid online'). No $ on main pages; promotions page unread (prices not graded)."
+    },
+    "front-range-k9": {
+      "phone": ["7208391102"], "email": ["frontrangek9@yahoo.com"], "onlineBooking": true, "pricesListed": true,
+      "street": ["6729 W. 44th", "6729 W 44th", "6729 West 44th"], "city": ["Wheat Ridge", "Denver"], "type": "trainer",
+      "evidence": "'Easy Online Booking' (Acuity). '$48.00 ($125 value)'. 6729 W. 44th Ave, Wheat Ridge, CO."
+    },
+    "charlotte-kennels": {
+      "phone": ["7048211318"], "email": ["office@charlottekennels.com", "info@charlottekennels.com"],
+      "onlineBooking": true, "pricesListed": true,
+      "street": ["5000 Sardis"], "city": ["Indian Trail", "Charlotte"], "type": "boarding",
+      "evidence": "Gingr 'RESERVE YOUR SPOT'. Regular Suite $55/night. 5000 Sardis Drive, Indian Trail, NC."
+    },
+    "laurel-oak": {
+      "phone": ["9808597935"], "email": ["info@laureloakfarm.net"], "onlineBooking": true, "pricesListed": true,
+      "street": ["16219 Youngblood"], "city": ["Charlotte"], "type": "boarding",
+      "evidence": "Gingr reservations. One Dog $65/night (summer). 16219 Youngblood Rd."
+    },
+    "bellhound": {
+      "phone": ["9802070563"], "email": ["stay@bellhoundhotel.com"], "onlineBooking": true, "pricesListed": true,
+      "street": ["509 Scholtz"], "city": ["Charlotte"], "type": "boarding",
+      "evidence": "MoeGo 'Book Now'. 'Starting at $60 / night'. Partner phone numbers on the site are NOT the business's."
+    },
+    "pet-paradise": {
+      "phone": ["7043933647", "8777387752"], "email": null, "onlineBooking": true, "pricesListed": true,
+      "street": ["2919 Boyer"], "city": ["Charlotte"], "type": "boarding",
+      "evidence": "Book Now -> account portal. '$52 / night starting at'. Local (704) 393-3647; corporate 877 number also accepted."
+    },
+    "dog-days-pdx": {
+      "phone": ["5038949950"], "email": ["dogdaysportland@gmail.com"], "onlineBooking": true, "pricesListed": true,
+      "street": ["2215 SE Division"], "city": ["Portland"], "type": "daycare",
+      "evidence": "Gingr requests ('by request only and approved by staff'). Full Day Daycare $39."
+    },
+    "woof-tastic": {
+      "phone": ["5033842446"], "email": ["info@woof-tasticplayhouse.com"], "onlineBooking": "skip", "pricesListed": true,
+      "street": ["700 SE 106th"], "city": ["Portland"], "type": "daycare",
+      "evidence": "Client portal login only; booking unclear (not graded). Full day $38."
+    },
+    "mother-pupper": {
+      "phone": ["5032884462", "5039461927"], "email": null, "onlineBooking": true, "pricesListed": true,
+      "street": ["1215 NE Alberta", "2030 N Willis"], "city": ["Portland"], "type": "daycare",
+      "evidence": "PawPartner 'Book Now'. 'One Day/Week - $240'. Newsletter signup is not a contact email."
+    },
+    "paws-r-us-phoenix": {
+      "phone": ["4807444243", "4807444053", "4807444034"], "email": ["jayme@pawsrusmobile.com"],
+      "onlineBooking": "skip", "pricesListed": "skip",
+      "street": "skip", "city": ["Phoenix"], "type": "groomer",
+      "evidence": "Mobile groomer. Three phone numbers on the site (all accepted). Quote page fields not visible; prices may be on an unread FAQ; 'office address' ambiguous - those not graded."
+    },
+    "bell-cat": {
+      "phone": ["6124701879"], "email": ["bellcatgrooming@gmail.com"], "onlineBooking": true, "pricesListed": true,
+      "street": ["3508 35th"], "city": ["Minneapolis"], "type": "groomer",
+      "evidence": "'Booking is easy! Just schedule online.' Shorthair Package from $75. Cat-only."
+    },
+    "purrr": {
+      "phone": ["6513566326"], "email": ["purrrcatgrooming@gmail.com"], "onlineBooking": true, "pricesListed": "skip",
+      "street": ["197 7th Street East", "197 7th St E", "197 E 7th"], "city": ["Saint Paul", "St. Paul", "St Paul"], "type": "groomer",
+      "evidence": "MoeGo BOOK NOW links. Prices are only in images (not graded). Footer brand 'Moonwood Cat Spa'."
+    },
+    "south-tampa-walking": {
+      "phone": ["8138399642"], "email": ["dayal@southtampadogwalking.com"], "onlineBooking": true, "pricesListed": true,
+      "street": ["5406 South Sellas", "5406 S Sellas", "5406 S. Sellas"], "city": ["Tampa"], "type": "walker_or_sitter",
+      "evidence": "MyServiceCalendar login 'to book services'. '30 min walk *Starting @ $28'."
+    }
+  }
+}

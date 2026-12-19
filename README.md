@@ -10,6 +10,9 @@ For any lead, it can write a one-page **AI Opportunity Report** you could hand t
 
 Demo market: pet businesses (groomers, trainers, boarding, daycare, sitters).
 
+**Live demo:** [lead-agent-liard-seven.vercel.app](https://lead-agent-liard-seven.vercel.app/).
+Running live research needs an access code (to protect API spend); ask me for one.
+
 > **Measured, not just demoed:** 99.2% fact accuracy across 20 real businesses × 2 runs, and 96.3%
 > report quality from a separate judge model. See [Evals](#evals).
 

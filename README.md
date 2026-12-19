@@ -3,12 +3,14 @@
 **An AI agent that finds small local businesses, reads their websites, scores them as sales leads,
 and writes each one a short report on where AI tools could save them time.**
 
-Type a market like *"dog groomers in Columbus, OH"*. The agent finds the businesses on Google Maps,
+Type a market like *"dentists in Denver, CO"* or *"HVAC contractors in Phoenix, AZ"*. The agent finds the businesses on Google Maps,
 reads each website the way a careful salesperson would, pulls out the facts that matter (services,
 prices, booking, contact details), and ranks the businesses by how good a fit they are for your offer.
 For any lead, it can write a one-page **AI Opportunity Report** you could hand to the owner.
 
-Demo market: pet businesses (groomers, trainers, boarding, daycare, sitters).
+Works for **any industry**: the agent classifies each business in its own words (e.g. "Family dentist",
+"HVAC contractor", "Dog groomer") and recognises 40+ booking and reservation platforms across salons,
+restaurants, health, home services and more.
 
 **Live demo:** [lead-agent-liard-seven.vercel.app](https://lead-agent-liard-seven.vercel.app/).
 Running live research needs an access code (to protect API spend); ask me for one.
@@ -75,6 +77,7 @@ a lead), cheap and predictable, which matters when you run it over 50 businesses
 The part I'm most proud of. Full write-up: [`evals/RESULTS.md`](evals/RESULTS.md).
 
 ### 1. Fact accuracy
+The eval set is pet businesses, the app's original demo market, kept as a deep, hand-checked test vertical.
 20 real businesses across 7 cities and 7 business types, including deliberately tricky ones: a national
 chain, a mobile groomer, a cat-only salon, a site that's nothing but a JavaScript booking widget. The
 answer key was **built by reading each site independently of the agent** and spot-checked by hand.
@@ -112,7 +115,7 @@ Every failure was read by hand, not just counted. Most of the interesting bugs w
    `/contact`. *Fix:* rank contact pages first. Result: 100%.
 2. **"Book Now" went to another site.** Mother Pupper's booking button links to an outside booking
    app, and only links with "book" in the URL were being flagged. *Fix:* detect booking links by
-   button text and by a list of common pet booking platforms (MoeGo, Gingr, PawPartner, Acuity...).
+   button text and by a list of common booking platforms (Calendly, Acuity, OpenTable, Mindbody, MoeGo, Gingr...).
 3. **My grader had a bug.** A text-cleanup step stripped the dots from email addresses, so correct
    answers failed. Found only because I read every failure.
 4. **My answer key had a bug, and the agent caught it.** I'd marked TLC Grooming as having no street
@@ -147,6 +150,11 @@ npm run dev
 |---|---|
 | `ANTHROPIC_API_KEY` | [Claude Console](https://platform.claude.com) → API keys |
 | `GOOGLE_PLACES_API_KEY` | Google Cloud Console → enable **Places API (New)** → Credentials. Only needed for market search; single-website research works without it. |
+
+## Interface
+A dark "live console" UI: streaming agent logs with a blinking cursor, animated score gauges, a scanning
+effect on rows being researched, a live UTC status bar and a telemetry strip for spend. Reports still print
+as a clean light document.
 
 ## Tech stack
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Claude API (`@anthropic-ai/sdk`,

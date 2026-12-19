@@ -4,89 +4,94 @@ import type { ResearchResult } from "@/lib/schema";
 import { addToPipeline, leadKey, usePipelineState, STAGE_LABELS } from "@/lib/pipelineStore";
 import { OpportunityReportSection } from "./OpportunityReport";
 import { AgentLog } from "./AgentLog";
-
-export function scoreColor(score: number) {
-  if (score >= 70) return "bg-emerald-100 text-emerald-800 ring-emerald-300";
-  if (score >= 40) return "bg-amber-100 text-amber-800 ring-amber-300";
-  return "bg-slate-100 text-slate-700 ring-slate-300";
-}
+import { ScoreRing } from "./Ui";
 
 export function LeadDetails({ result }: { result: ResearchResult }) {
   const lead = result.lead;
   const saved = usePipelineState().items[leadKey(result)];
+  const priced = lead.services.filter((s) => s.price).length;
+
   return (
-    <section className="space-y-6">
-      <div className="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div>
-          <h2 className="text-2xl font-semibold text-slate-900">{lead.businessName}</h2>
-          <p className="mt-1 text-slate-600">
-            {lead.businessTypes.map((t) => t.replaceAll("_", " ")).join(" · ")}
-            {lead.location ? ` — ${lead.location}` : ""}
+    <section className="space-y-4">
+      {/* Identity + score */}
+      <div className="panel-live flex flex-wrap items-start gap-6 p-6">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="chip !text-cyan-200">{lead.industry}</span>
+            <span className="chip">{lead.businessCategory}</span>
+            <span className="chip">confidence · {lead.confidence}</span>
+          </div>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white">{lead.businessName}</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            {lead.streetAddress ?? lead.location ?? "Location not listed"}
           </p>
-          {lead.streetAddress && <p className="text-sm text-slate-500">{lead.streetAddress}</p>}
-          <p className="mt-3 text-slate-800">{lead.fitReason}</p>
-          <div className="mt-4">
+          <p className="mt-4 leading-relaxed text-slate-300">{lead.fitReason}</p>
+          <div className="mt-5">
             {saved ? (
-              <span className="rounded-full bg-teal-50 px-3 py-1 text-sm font-medium text-teal-800 ring-1 ring-teal-200">
-                ✓ In pipeline · {STAGE_LABELS[saved.stage]}
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs text-emerald-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                In pipeline · {STAGE_LABELS[saved.stage]}
               </span>
             ) : (
-              <button
-                type="button"
-                onClick={() => addToPipeline(result)}
-                className="rounded-lg border border-teal-700 px-3 py-1.5 text-sm font-medium text-teal-800 hover:bg-teal-50"
-              >
+              <button type="button" onClick={() => addToPipeline(result)} className="btn-ghost">
                 + Add to pipeline
               </button>
             )}
           </div>
         </div>
-        <div className={`shrink-0 rounded-xl px-4 py-3 text-center ring-1 ${scoreColor(lead.fitScore)}`}>
-          <div className="text-3xl font-bold">{lead.fitScore}</div>
-          <div className="text-xs font-medium uppercase">fit score</div>
-        </div>
+        <ScoreRing score={lead.fitScore} size={112} label="fit score" />
+      </div>
+
+      {/* Telemetry cells */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat label="Website" value={`${lead.websiteQuality.score}/10`} />
+        <Stat
+          label="Online booking"
+          value={lead.onlineBooking.available ? "Yes" : "No"}
+          tone={lead.onlineBooking.available ? "good" : "gap"}
+        />
+        <Stat label="Prices listed" value={`${priced}/${lead.services.length}`} tone={priced ? "good" : "gap"} />
+        <Stat label="Price tier" value={lead.priceTier} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card title="Opportunities">
-          <List items={lead.opportunities} empty="None found" />
+        <Card title="Opportunities" accent>
+          <List items={lead.opportunities} empty="None found" marker="◆" />
         </Card>
-        <Card title={`Website quality: ${lead.websiteQuality.score}/10`}>
-          <List items={lead.websiteQuality.issues} empty="No issues noted" />
+        <Card title="Website issues">
+          <List items={lead.websiteQuality.issues} empty="No issues noted" marker="—" />
         </Card>
         <Card title="Services">
           {lead.services.length === 0 ? (
             <p className="text-slate-500">None listed</p>
           ) : (
-            <ul className="space-y-1">
+            <ul className="space-y-1.5 text-sm">
               {lead.services.map((s, i) => (
-                <li key={i} className="flex justify-between gap-3">
-                  <span>{s.name}</span>
-                  <span className="text-slate-500">{s.price ?? "—"}</span>
+                <li key={i} className="flex justify-between gap-3 border-b border-dashed border-white/[0.06] pb-1.5 last:border-0">
+                  <span className="text-slate-300">{s.name}</span>
+                  <span className="shrink-0 font-mono text-slate-400">{s.price ?? "—"}</span>
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-2 text-sm text-slate-500">Price tier: {lead.priceTier}</p>
         </Card>
         <Card title="Contact & booking">
-          <dl className="space-y-1 text-sm">
-            <Row label="Online booking" value={lead.onlineBooking.available ? "Yes" : "No"} />
-            <Row label="How" value={lead.onlineBooking.method} />
+          <dl className="space-y-2 text-sm">
             <Row label="Phone" value={lead.contact.phone} />
             <Row label="Email" value={lead.contact.email} />
+            <Row label="Booking" value={lead.onlineBooking.method} />
           </dl>
           {lead.socialProfiles.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2 text-sm">
+            <div className="mt-4 flex flex-wrap gap-2">
               {lead.socialProfiles.map((p) => (
                 <a
                   key={p.url}
                   href={p.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-teal-50 px-3 py-1 capitalize text-teal-800 ring-1 ring-teal-200 hover:bg-teal-100"
+                  className="chip capitalize transition hover:border-cyan-400/40 hover:text-cyan-200"
                 >
-                  {p.platform}
+                  {p.platform} ↗
                 </a>
               ))}
             </div>
@@ -96,57 +101,74 @@ export function LeadDetails({ result }: { result: ResearchResult }) {
 
       <OpportunityReportSection result={result} />
 
-      <details className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm">
-        <summary className="cursor-pointer font-medium text-slate-800">
-          Run details — {result.sources.length} page(s), ${result.usage.costUsd.toFixed(4)},{" "}
-          {(result.usage.durationMs / 1000).toFixed(1)}s, confidence {lead.confidence}
+      <details className="panel group text-sm text-slate-400">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3">
+          <span className="label">Run details</span>
+          <span className="font-mono text-xs">
+            {result.sources.length} pages · ${result.usage.costUsd.toFixed(4)} ·{" "}
+            {(result.usage.durationMs / 1000).toFixed(1)}s
+            <span className="ml-2 inline-block transition group-open:rotate-90">›</span>
+          </span>
         </summary>
-        <ul className="mt-3 space-y-1">
-          {result.sources.map((s) => (
-            <li key={s.url}>
-              Read:{" "}
-              <a className="text-teal-700 underline" href={s.url} target="_blank" rel="noreferrer">
-                {s.url}
-              </a>
-              {s.truncated && " (truncated)"}
-            </li>
-          ))}
-          {result.skipped.map((s) => (
-            <li key={s.url}>
-              Skipped: {s.url} ({s.reason})
-            </li>
-          ))}
-        </ul>
-        {result.steps?.length > 0 && (
-          <div className="mt-4">
-            <p className="mb-2 font-medium text-slate-800">Agent timeline</p>
-            <AgentLog steps={result.steps} running={false} />
-          </div>
-        )}
-        <p className="mt-3">
-          Model {result.usage.model} · {result.usage.inputTokens.toLocaleString()} input /{" "}
-          {result.usage.outputTokens.toLocaleString()} output tokens
-        </p>
+        <div className="space-y-4 border-t border-white/[0.06] px-5 py-4">
+          <ul className="space-y-1 font-mono text-xs">
+            {result.sources.map((s) => (
+              <li key={s.url} className="truncate">
+                <span className="text-emerald-400/80">GET </span>
+                <a className="text-slate-300 hover:text-cyan-300" href={s.url} target="_blank" rel="noreferrer">
+                  {s.url}
+                </a>
+                {s.truncated && <span className="text-slate-500"> (truncated)</span>}
+              </li>
+            ))}
+            {result.skipped.map((s) => (
+              <li key={s.url} className="truncate text-slate-500">
+                <span className="text-amber-400/80">SKIP </span>
+                {s.url} ({s.reason})
+              </li>
+            ))}
+          </ul>
+          {result.steps?.length > 0 && <AgentLog steps={result.steps} running={false} title="agent.timeline" />}
+          <p className="font-mono text-xs">
+            {result.usage.model} · {result.usage.inputTokens.toLocaleString()} in /{" "}
+            {result.usage.outputTokens.toLocaleString()} out tokens
+          </p>
+        </div>
       </details>
     </section>
   );
 }
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+function Stat({ label, value, tone }: { label: string; value: string; tone?: "good" | "gap" }) {
+  const color = tone === "good" ? "text-emerald-300" : tone === "gap" ? "text-amber-300" : "text-slate-100";
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 className="mb-2 font-semibold text-slate-900">{title}</h3>
-      <div className="text-slate-700">{children}</div>
+    <div className="panel px-4 py-3">
+      <div className="label !text-[10px]">{label}</div>
+      <div className={`mt-1 font-mono text-lg font-semibold capitalize ${color}`}>{value}</div>
     </div>
   );
 }
 
-function List({ items, empty }: { items: string[]; empty: string }) {
-  if (items.length === 0) return <p className="text-slate-500">{empty}</p>;
+function Card({ title, children, accent }: { title: string; children: React.ReactNode; accent?: boolean }) {
   return (
-    <ul className="list-disc space-y-1 pl-5">
+    <div className={`${accent ? "panel-live" : "panel"} p-5`}>
+      <h3 className={`label mb-3 ${accent ? "!text-cyan-300/90" : ""}`}>{title}</h3>
+      <div className="text-slate-300">{children}</div>
+    </div>
+  );
+}
+
+function List({ items, empty, marker }: { items: string[]; empty: string; marker: string }) {
+  if (items.length === 0) return <p className="text-sm text-slate-500">{empty}</p>;
+  return (
+    <ul className="space-y-2 text-sm leading-relaxed">
       {items.map((t, i) => (
-        <li key={i}>{t}</li>
+        <li key={i} className="flex gap-2.5">
+          <span aria-hidden className="mt-0.5 shrink-0 font-mono text-[10px] text-cyan-400/70">
+            {marker}
+          </span>
+          <span>{t}</span>
+        </li>
       ))}
     </ul>
   );
@@ -155,8 +177,8 @@ function List({ items, empty }: { items: string[]; empty: string }) {
 function Row({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="flex justify-between gap-3">
-      <dt className="text-slate-500">{label}</dt>
-      <dd className="text-right text-slate-800">{value ?? "—"}</dd>
+      <dt className="label !text-[10px] pt-0.5">{label}</dt>
+      <dd className="text-right text-slate-200">{value ?? <span className="text-slate-600">—</span>}</dd>
     </div>
   );
 }

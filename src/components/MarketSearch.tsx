@@ -6,7 +6,8 @@ import type { PlaceResult } from "@/lib/places";
 import type { ResearchResult } from "@/lib/schema";
 import { readNdjson, type SearchEvent } from "@/lib/searchEvents";
 import { recordSpend } from "@/lib/pipelineStore";
-import { LeadDetails, scoreColor } from "./LeadDetails";
+import { LeadDetails } from "./LeadDetails";
+import { Elapsed, ErrorNote, ScoreRing } from "./Ui";
 
 type Row = {
   place: PlaceResult;
@@ -16,11 +17,14 @@ type Row = {
   latestStep?: string;
 };
 
+const EXAMPLES = ["hair salons in Austin, TX", "dentists in Denver, CO", "HVAC contractors in Phoenix, AZ"];
+
 export function MarketSearch({ offer }: { offer: string }) {
-  const [query, setQuery] = useState("dog groomers in Columbus, OH");
+  const [query, setQuery] = useState(EXAMPLES[0]);
   const [limit, setLimit] = useState(5);
   const [rows, setRows] = useState<Row[]>([]);
   const [running, setRunning] = useState(false);
+  const [startedAt, setStartedAt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [totalCost, setTotalCost] = useState<number | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -65,6 +69,7 @@ export function MarketSearch({ offer }: { offer: string }) {
     const controller = new AbortController();
     abortRef.current = controller;
     setRunning(true);
+    setStartedAt(Date.now());
     setError(null);
     setRows([]);
     setTotalCost(null);
@@ -88,97 +93,150 @@ export function MarketSearch({ offer }: { offer: string }) {
 
   const sorted = [...rows].sort((a, b) => sortKey(b) - sortKey(a));
   const doneCount = rows.filter((r) => r.status !== "queued" && r.status !== "researching").length;
+  const progress = rows.length ? doneCount / rows.length : 0;
 
   return (
     <div className="space-y-6">
-      <form onSubmit={search} className="flex flex-wrap gap-3">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Market to search"
-          required
-          className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-200"
-        />
-        <select
-          value={limit}
-          onChange={(e) => setLimit(Number(e.target.value))}
-          aria-label="Number of businesses"
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
-        >
-          {[3, 5, 10].map((n) => (
-            <option key={n} value={n}>
-              {n} businesses
-            </option>
-          ))}
-        </select>
-        <button
-          type="submit"
-          disabled={running}
-          className="rounded-lg bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800 disabled:opacity-60"
-        >
-          {running ? "Researching…" : "Find leads"}
-        </button>
-      </form>
-      <p className="-mt-3 text-sm text-slate-500">
-        Each researched business costs about $0.03–$0.10 in Claude usage, depending on how many pages its site has. Businesses without a website are listed but not
-        researched.
-      </p>
-
-      {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
-          {error}
+      <form onSubmit={search} className="panel-live space-y-3 p-4">
+        <div className="flex flex-wrap gap-3">
+          <div className="relative min-w-64 flex-1">
+            <span aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-mono text-cyan-400/70">
+              ›
+            </span>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Market to search"
+              placeholder="business type in City, ST"
+              required
+              className="field !pl-8"
+            />
+          </div>
+          <select
+            value={limit}
+            onChange={(e) => setLimit(Number(e.target.value))}
+            aria-label="Number of businesses"
+            className="field !w-auto font-mono text-sm"
+          >
+            {[3, 5, 10].map((n) => (
+              <option key={n} value={n} className="bg-slate-900">
+                {n} businesses
+              </option>
+            ))}
+          </select>
+          <button type="submit" disabled={running} className="btn-primary">
+            {running ? "Researching…" : "Find leads"}
+            {!running && <span aria-hidden>→</span>}
+          </button>
         </div>
-      )}
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="label !text-[10px]">Try</span>
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              onClick={() => setQuery(ex)}
+              className="chip transition hover:border-cyan-400/40 hover:text-cyan-200"
+            >
+              {ex}
+            </button>
+          ))}
+          <span className="ml-auto font-mono text-[11px] text-slate-500">≈ $0.03–0.10 per business</span>
+        </div>
+      </form>
+
+      {error && <ErrorNote>{error}</ErrorNote>}
 
       {rows.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3 text-sm text-slate-600">
-            <span>
-              {doneCount} of {rows.length} checked
-            </span>
-            <span>
-              {merged > 0 && `${merged} duplicate location${merged > 1 ? "s" : ""} merged · `}
-              {totalCost != null && `Search cost $${totalCost.toFixed(4)}`}
-            </span>
-          </div>
-          <ul className="divide-y divide-slate-100">
-            {sorted.map((row) => (
-              <li key={row.place.placeId}>
-                <button
-                  type="button"
-                  disabled={row.status !== "done"}
-                  onClick={() => setOpenId(openId === row.place.placeId ? null : row.place.placeId)}
-                  className="flex w-full items-center gap-4 px-5 py-3 text-left enabled:hover:bg-slate-50"
-                >
-                  <Badge row={row} />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate font-medium text-slate-900">{row.place.name}</div>
-                    <div className="truncate text-sm text-slate-500">
-                      {row.place.rating != null && `★ ${row.place.rating} (${row.place.reviewCount ?? 0}) · `}
-                      {row.place.address}
-                    </div>
-                    {row.status === "done" && row.result && (
-                      <div className="mt-1 line-clamp-2 text-sm text-slate-700">{row.result.lead.fitReason}</div>
-                    )}
-                    {row.status === "researching" && row.latestStep && (
-                      <div className="mt-1 font-mono text-xs text-teal-800">● {row.latestStep}</div>
-                    )}
-                    {row.status === "error" && <div className="mt-1 text-sm text-red-700">{row.error}</div>}
-                    {row.status === "no_website" && (
-                      <div className="mt-1 text-sm text-slate-600">
-                        No website on Google{row.place.phone ? ` · ${row.place.phone}` : ""}. That gap may itself be a
-                        lead.
-                      </div>
-                    )}
-                  </div>
-                </button>
-                {openId === row.place.placeId && row.result && (
-                  <div className="bg-slate-50 px-5 py-5">
-                    <LeadDetails result={row.result} />
-                  </div>
+        <div className="panel overflow-hidden">
+          <div className="border-b border-white/[0.06] px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400">
+              <span className="flex items-center gap-2">
+                {running ? <span className="live-dot" /> : <span className="h-2 w-2 rounded-full bg-emerald-400" />}
+                <span className="text-slate-200">
+                  {doneCount}/{rows.length}
+                </span>{" "}
+                researched
+                {running && (
+                  <>
+                    {" · "}
+                    <Elapsed since={startedAt} />
+                  </>
                 )}
-              </li>
-            ))}
+              </span>
+              <span>
+                {merged > 0 && `${merged} duplicate location${merged > 1 ? "s" : ""} merged · `}
+                {totalCost != null && <span className="text-cyan-300">${totalCost.toFixed(4)}</span>}
+              </span>
+            </div>
+            <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-violet-400 transition-[width] duration-500"
+                style={{ width: `${progress * 100}%` }}
+              />
+            </div>
+          </div>
+          <ul className="divide-y divide-white/[0.05]">
+            {sorted.map((row) => {
+              const open = openId === row.place.placeId;
+              return (
+                <li key={row.place.placeId} className="rise">
+                  <button
+                    type="button"
+                    disabled={row.status !== "done"}
+                    onClick={() => setOpenId(open ? null : row.place.placeId)}
+                    aria-expanded={open}
+                    className={`flex w-full items-center gap-4 px-5 py-4 text-left transition enabled:hover:bg-white/[0.03] ${
+                      row.status === "researching" ? "scanning" : ""
+                    } ${open ? "bg-white/[0.03]" : ""}`}
+                  >
+                    <Badge row={row} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="truncate font-medium text-slate-100">{row.place.name}</span>
+                        {row.result && (
+                          <span className="chip hidden shrink-0 sm:inline">{row.result.lead.businessCategory}</span>
+                        )}
+                      </div>
+                      <div className="mt-0.5 truncate text-sm text-slate-500">
+                        {row.place.rating != null && (
+                          <span className="text-amber-300/80">
+                            ★ {row.place.rating} <span className="text-slate-500">({row.place.reviewCount ?? 0})</span> ·{" "}
+                          </span>
+                        )}
+                        {row.place.address}
+                      </div>
+                      {row.status === "done" && row.result && (
+                        <div className="mt-1.5 line-clamp-2 text-sm text-slate-300">{row.result.lead.fitReason}</div>
+                      )}
+                      {row.status === "researching" && row.latestStep && (
+                        <div className="mt-1.5 font-mono text-xs text-cyan-300">
+                          › {row.latestStep}
+                          <span className="cursor ml-1.5" />
+                        </div>
+                      )}
+                      {row.status === "error" && <div className="mt-1.5 text-sm text-rose-300">{row.error}</div>}
+                      {row.status === "no_website" && (
+                        <div className="mt-1.5 text-sm text-slate-400">
+                          No website on Google{row.place.phone ? ` · ${row.place.phone}` : ""}. That gap may itself be
+                          a lead.
+                        </div>
+                      )}
+                    </div>
+                    {row.status === "done" && (
+                      <span aria-hidden className={`font-mono text-slate-500 transition ${open ? "rotate-90" : ""}`}>
+                        ›
+                      </span>
+                    )}
+                  </button>
+                  {open && row.result && (
+                    <div className="border-t border-white/[0.05] bg-black/20 px-5 py-5">
+                      <LeadDetails result={row.result} />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
@@ -194,24 +252,18 @@ function sortKey(row: Row) {
 }
 
 function Badge({ row }: { row: Row }) {
-  const base = "flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-center ring-1";
-  if (row.status === "done" && row.result) {
+  if (row.status === "done" && row.result) return <ScoreRing score={row.result.lead.fitScore} size={52} />;
+  const base =
+    "flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border font-mono text-[9px] tracking-wider uppercase";
+  if (row.status === "researching") {
     return (
-      <span className={`${base} text-lg font-bold ${scoreColor(row.result.lead.fitScore)}`}>
-        {row.result.lead.fitScore}
+      <span className={`${base} relative border-cyan-400/40 text-cyan-300`}>
+        <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-cyan-300" />
+        read
       </span>
     );
   }
-  if (row.status === "researching") {
-    return (
-      <span className={`${base} animate-pulse bg-teal-50 text-xs text-teal-800 ring-teal-200`}>reading</span>
-    );
-  }
-  if (row.status === "no_website") {
-    return <span className={`${base} bg-slate-50 text-xs text-slate-600 ring-slate-200`}>no site</span>;
-  }
-  if (row.status === "error") {
-    return <span className={`${base} bg-red-50 text-xs text-red-700 ring-red-200`}>failed</span>;
-  }
-  return <span className={`${base} bg-white text-xs text-slate-400 ring-slate-200`}>queued</span>;
+  if (row.status === "no_website") return <span className={`${base} border-white/10 text-slate-500`}>no site</span>;
+  if (row.status === "error") return <span className={`${base} border-rose-500/40 text-rose-300`}>fail</span>;
+  return <span className={`${base} border-dashed border-white/15 text-slate-600`}>queue</span>;
 }

@@ -3,33 +3,213 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-ink: #05070d;
+  --color-signal: #22d3ee;
+  --color-pulse: #a78bfa;
+}
+
+/* ---------- Live console backdrop ---------- */
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--color-ink);
+  color: #e2e8f0;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  position: relative;
 }
 
-/* Printing: show only the AI Opportunity Report, on plain white paper. */
+/* Faint drifting grid plus two soft glows: reads as "a live system", stays out of the way. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 85%);
+  animation: grid-drift 24s linear infinite;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 300px at 15% -5%, rgba(34, 211, 238, 0.14), transparent 70%),
+    radial-gradient(500px 300px at 90% 0%, rgba(167, 139, 250, 0.12), transparent 70%);
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 48px 48px;
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes ping-soft {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Building blocks ---------- */
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  }
+  /* A panel with a lit top edge, for the thing the user is looking at right now. */
+  .panel-live {
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  }
+  .panel-live::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-signal), var(--color-pulse), transparent);
+    opacity: 0.8;
+  }
+
+  .label {
+    @apply font-mono text-[11px] font-medium tracking-[0.18em] text-slate-400 uppercase;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-slate-100 transition outline-none placeholder:text-slate-500 focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-60;
+    background: linear-gradient(135deg, #67e8f9, #22d3ee 45%, #818cf8);
+    box-shadow:
+      0 0 0 1px rgba(103, 232, 249, 0.4),
+      0 8px 24px -8px rgba(34, 211, 238, 0.6);
+  }
+  .btn-primary:not(:disabled):hover {
+    filter: brightness(1.08);
+    box-shadow:
+      0 0 0 1px rgba(103, 232, 249, 0.6),
+      0 10px 30px -6px rgba(34, 211, 238, 0.75);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/[0.06] hover:text-white disabled:opacity-40;
+  }
+
+  .chip {
+    @apply rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-slate-300;
+  }
+
+  /* A moving light band across a row while the agent works on it. */
+  .scanning {
+    @apply relative overflow-hidden;
+  }
+  .scanning::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 25%;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.09), transparent);
+    animation: scan 1.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .cursor {
+    @apply inline-block h-3.5 w-1.5 translate-y-0.5 bg-cyan-300;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .rise {
+    animation: rise 0.35s ease-out both;
+  }
+
+  .live-dot {
+    @apply relative inline-flex h-2 w-2 rounded-full bg-emerald-400;
+  }
+  .live-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: ping-soft 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Printing: only the AI Opportunity Report, as a clean light document ---------- */
 @media print {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: white !important;
+  }
+  body::before,
+  body::after {
+    display: none;
+  }
   body * {
     visibility: hidden;
   }
   .print-report,
   .print-report * {
     visibility: visible;
+    color: #0f172a !important;
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
   }
   .print-report {
     position: absolute;
     inset: 0 0 auto 0;
-    border: none;
-    box-shadow: none;
+    border: none !important;
+    backdrop-filter: none !important;
   }
   .print-report .no-print {
-    display: none;
-  }
-  body {
-    background: white;
+    display: none !important;
   }
 }

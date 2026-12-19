@@ -8,9 +8,9 @@ export const MODEL = "claude-opus-5-5";
 const PRICE_PER_MTOK = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
 
 export const DEFAULT_OFFER =
-  "Website refresh, online booking setup, and local marketing for small pet businesses";
+  "Website refresh, online booking setup, and local marketing for small businesses";
 
-const SYSTEM_PROMPT = `You research small pet businesses (groomers, trainers, boarding, daycare, sitters) as sales leads.
+const SYSTEM_PROMPT = `You research small and local businesses, in any industry, as sales leads.
 
 You get the text of a few pages from one business's website and a description of what the seller offers.
 Fill in the schema using only what the pages show. Never invent prices, phone numbers, emails or services.

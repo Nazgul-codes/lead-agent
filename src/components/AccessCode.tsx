@@ -19,15 +19,15 @@ export function AccessCode() {
 
   return (
     <form
-      className="no-print flex items-center gap-2 text-sm"
+      className="no-print flex items-center gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         setAccessCode(code);
         setSaved(Boolean(code.trim()));
       }}
     >
-      <label htmlFor="access-code" className="text-slate-600">
-        Demo access code
+      <label htmlFor="access-code" className="label">
+        Access code
       </label>
       <input
         id="access-code"
@@ -37,10 +37,16 @@ export function AccessCode() {
           setCode(e.target.value);
           setSaved(false);
         }}
-        className="w-32 rounded-md border border-slate-300 px-2 py-1"
+        className="field !w-36 !py-1.5 font-mono text-sm"
       />
-      <button type="submit" className="rounded-md bg-slate-800 px-3 py-1 text-white hover:bg-slate-700">
-        {saved ? "Saved" : "Save"}
+      <button type="submit" className="btn-ghost">
+        {saved ? (
+          <>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Unlocked
+          </>
+        ) : (
+          "Unlock"
+        )}
       </button>
     </form>
   );

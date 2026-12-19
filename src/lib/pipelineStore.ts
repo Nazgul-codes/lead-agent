@@ -43,11 +43,24 @@ function read(): State {
   if (cache) return cache;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    cache = raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY;
+    cache = raw ? migrate({ ...EMPTY, ...JSON.parse(raw) }) : EMPTY;
   } catch {
     cache = EMPTY;
   }
   return cache!;
+}
+
+/** Leads saved before the app went multi-industry had businessTypes instead of industry/businessCategory. */
+function migrate(state: State): State {
+  for (const item of Object.values(state.items)) {
+    const lead = item.result.lead as typeof item.result.lead & { businessTypes?: string[] };
+    if (lead.businessCategory === undefined) {
+      lead.businessCategory = (lead.businessTypes ?? []).map((t) => t.replaceAll("_", " ")).join(", ") || "Business";
+      lead.industry = "Pet services";
+      delete lead.businessTypes;
+    }
+  }
+  return state;
 }
 
 function write(next: State) {

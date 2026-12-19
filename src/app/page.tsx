@@ -6,9 +6,10 @@ import { SingleSite } from "@/components/SingleSite";
 import { Pipeline } from "@/components/Pipeline";
 import { CostMeter } from "@/components/CostMeter";
 import { AccessCode } from "@/components/AccessCode";
+import { useNow } from "@/components/Ui";
 import { usePipelineState } from "@/lib/pipelineStore";
 
-const DEFAULT_OFFER = "Website refresh, online booking setup, and local marketing for small pet businesses";
+const DEFAULT_OFFER = "Website refresh, online booking setup, and local marketing for small businesses";
 
 type Mode = "market" | "single" | "pipeline";
 
@@ -17,64 +18,97 @@ export default function Home() {
   const [offer, setOffer] = useState(DEFAULT_OFFER);
   const pipelineCount = Object.keys(usePipelineState().items).length;
 
-  const tabs: [Mode, string][] = [
-    ["market", "Search a market"],
-    ["single", "One website"],
-    ["pipeline", `Pipeline${pipelineCount ? ` (${pipelineCount})` : ""}`],
+  const tabs: [Mode, string, string][] = [
+    ["market", "01", "Search a market"],
+    ["single", "02", "One website"],
+    ["pipeline", "03", `Pipeline${pipelineCount ? ` · ${pipelineCount}` : ""}`],
   ];
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-5 py-12">
-      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl">
-          <p className="text-sm font-medium uppercase tracking-wide text-teal-700">Lead Research Agent</p>
-          <h1 className="mt-1 text-3xl font-semibold text-slate-900">Find and research pet business leads</h1>
-          <p className="mt-2 text-slate-600">
-            Search a market or paste one website. The agent reads each business&apos;s site, scores it against what
-            you sell, and shows where AI could save them time.
-          </p>
-        </div>
-        <div className="flex flex-col items-end gap-2">
-          <AccessCode />
+    <>
+      <StatusBar />
+      <main className="mx-auto w-full max-w-6xl px-5 pt-10 pb-20">
+        <header className="mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-2xl">
+            <p className="label !text-cyan-300/90">Lead Research Agent</p>
+            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              Research any market{" "}
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+                in seconds.
+              </span>
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-slate-400">
+              Name a market or paste a website. The agent reads each business&apos;s site, scores it against what you
+              sell, and finds where AI could save them time.
+            </p>
+          </div>
           <CostMeter />
+        </header>
+
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div role="tablist" className="panel inline-flex max-w-full gap-1 overflow-x-auto p-1">
+            {tabs.map(([key, num, label]) => (
+              <button
+                key={key}
+                role="tab"
+                aria-selected={mode === key}
+                onClick={() => setMode(key)}
+                className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium whitespace-nowrap transition sm:px-4 ${
+                  mode === key
+                    ? "bg-gradient-to-b from-white/[0.12] to-white/[0.04] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_0_1px_rgba(34,211,238,0.35)]"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                <span className={`hidden font-mono text-[10px] sm:inline ${mode === key ? "text-cyan-300" : "text-slate-600"}`}>
+                  {num}
+                </span>
+                {label}
+              </button>
+            ))}
+          </div>
+          <AccessCode />
         </div>
-      </header>
 
-      <div role="tablist" className="mb-5 inline-flex rounded-lg bg-slate-200 p-1 text-sm font-medium">
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            role="tab"
-            aria-selected={mode === key}
-            onClick={() => setMode(key)}
-            className={`rounded-md px-4 py-1.5 ${mode === key ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+        {mode !== "pipeline" && (
+          <label className="panel mb-6 block max-w-4xl p-4">
+            <span className="label">What you&apos;re selling</span>
+            <textarea
+              value={offer}
+              onChange={(e) => setOffer(e.target.value)}
+              rows={2}
+              className="field mt-2 resize-none"
+            />
+          </label>
+        )}
 
-      {mode !== "pipeline" && (
-        <label className="mb-6 block max-w-3xl">
-          <span className="text-sm font-medium text-slate-700">What you&apos;re selling</span>
-          <textarea
-            value={offer}
-            onChange={(e) => setOffer(e.target.value)}
-            rows={2}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-200"
-          />
-        </label>
-      )}
+        <div hidden={mode !== "market"} className="max-w-4xl">
+          <MarketSearch offer={offer} />
+        </div>
+        <div hidden={mode !== "single"} className="max-w-4xl">
+          <SingleSite offer={offer} />
+        </div>
+        <div hidden={mode !== "pipeline"}>
+          <Pipeline />
+        </div>
+      </main>
+    </>
+  );
+}
 
-      <div hidden={mode !== "market"} className="max-w-3xl">
-        <MarketSearch offer={offer} />
+/** Thin system bar across the top: agent status, model and a live UTC clock. */
+function StatusBar() {
+  const now = useNow();
+  const time = now ? new Date(now).toISOString().slice(11, 19) : "--:--:--";
+  return (
+    <div className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#05070d]/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 font-mono text-[11px] text-slate-500">
+        <span className="flex items-center gap-2">
+          <span className="live-dot" />
+          <span className="text-slate-300">AGENT ONLINE</span>
+          <span className="hidden sm:inline">· claude-opus-5-5 · places-api · 3 workers</span>
+        </span>
+        <span className="tabular-nums">{time} UTC</span>
       </div>
-      <div hidden={mode !== "single"} className="max-w-3xl">
-        <SingleSite offer={offer} />
-      </div>
-      <div hidden={mode !== "pipeline"}>
-        <Pipeline />
-      </div>
-    </main>
+    </div>
   );
 }

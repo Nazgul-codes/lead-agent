@@ -21,7 +21,7 @@ Record at 1920x1080 with the browser zoomed to about 125% so text reads on a pho
 > save each business time."
 
 ## 2. Market search, live (0:15-0:50)
-**Screen:** type `dog groomers in Austin, TX`, pick **5 businesses**, click **Find leads**.
+**Screen:** type `dentists in Denver, CO`, pick **5 businesses**, click **Find leads**.
 Let the rows fill in. Hover one row so the live step text ("Reading /pricing") is visible.
 
 > "I type a market. It finds the businesses on Google Maps, merges chains with multiple locations,

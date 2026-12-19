@@ -73,6 +73,14 @@ const digits = (s) => {
 const normEmail = (s) => String(s ?? "").toLowerCase().trim();
 const norm = (s) => String(s ?? "").toLowerCase().replace(/[.,]/g, "").replace(/\s+/g, " ").trim();
 
+const TYPE_KEYWORDS = {
+  groomer: ["groom"],
+  trainer: ["train"],
+  boarding: ["board", "kennel", "hotel", "resort", "lodging"],
+  daycare: ["daycare", "day care", "day camp"],
+  walker_or_sitter: ["walk", "sitt"],
+};
+
 /** Returns { grade: {field: 0|1, facts}, explanation: {field: why} }. Skipped fields are left out. */
 export function gradeLead(lead, expected) {
   const grade = {};
@@ -110,7 +118,10 @@ export function gradeLead(lead, expected) {
     check("city", expected.city.some((c) => norm(got).includes(norm(c))), got, expected.city);
   }
   if (expected.type !== "skip") {
-    check("type", lead.businessTypes.includes(expected.type), lead.businessTypes, expected.type);
+    // The agent now describes the business in its own words (any industry), so match by keyword.
+    const words = TYPE_KEYWORDS[expected.type] ?? [expected.type];
+    const got = `${lead.industry} | ${lead.businessCategory}`;
+    check("type", words.some((w) => got.toLowerCase().includes(w)), got, expected.type);
   }
 
   const graded = FIELDS.filter((f) => f in grade);

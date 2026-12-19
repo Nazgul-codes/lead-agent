@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Lead Research Agent",
-  description: "AI research agent for pet business sales leads",
+  description: "AI agent that researches local businesses in any market, scores them as sales leads, and finds where AI could save them time",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

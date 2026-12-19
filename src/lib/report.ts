@@ -6,7 +6,7 @@ import { ReportSchema, type ReportResult } from "./reportSchema";
 import type { Lead } from "./schema";
 import type { PlaceResult } from "./places";
 
-const SYSTEM_PROMPT = `You are a practical AI consultant for small pet businesses (groomers, trainers, boarding, daycare, sitters).
+const SYSTEM_PROMPT = `You are a practical AI consultant for small and local businesses in any industry.
 You write a short "AI Opportunity Report" an owner could read in two minutes.
 
 The owner is busy and not technical. Recommend off-the-shelf tools they can set up themselves or with light help, not custom software.
@@ -18,7 +18,7 @@ Rules:
 - Don't recommend what they already have (e.g. no "add online booking" if they already have it). Improving what they have is fine if there's evidence it's falling short.
 - No generic advice. Review-request automation and AI-drafted email replies fit almost any business: only recommend them when the pages show a specific gap (e.g. few reviews for their size, or a stated slow reply time), and tie them to that gap.
 - No generic advice. "Add an AI chatbot" is only acceptable if the pages show visitors need answers the site doesn't give.
-- Size estimates to the business. A one-groomer salon saves a few hours a week, not twenty. Keep hour and cost ranges conservative and realistic.
+- Size estimates to the business. A one-person shop saves a few hours a week, not twenty. Keep hour and cost ranges conservative and realistic.
 - Prefer naming tool categories. Only name a specific product if it is widely known; never invent product names or prices.
 - You only see their public website and listing. Where an estimate depends on things you can't see (call volume, no-show rate), say so through the questionsForOwner list.
 - Be fair: note what they already do well.
@@ -46,7 +46,8 @@ export async function generateReport(url: string, lead: Lead, place: PlaceResult
           `Facts already extracted from their site:\n${JSON.stringify(
             {
               businessName: lead.businessName,
-              businessTypes: lead.businessTypes,
+              industry: lead.industry,
+              businessCategory: lead.businessCategory,
               location: lead.location,
               services: lead.services,
               onlineBooking: lead.onlineBooking,

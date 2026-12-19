@@ -2,30 +2,34 @@
 
 import { resetSpend, usePipelineState } from "@/lib/pipelineStore";
 
-/** Running Claude spend in this browser: every lead and report adds to it. */
+/** Live telemetry strip: Claude spend and activity in this browser. */
 export function CostMeter() {
-  const { spend } = usePipelineState();
+  const { spend, items } = usePipelineState();
+  const runs = spend.leads + spend.reports;
+  const cells: [string, string][] = [
+    ["Spend", `$${spend.costUsd.toFixed(2)}`],
+    ["Leads", String(spend.leads)],
+    ["Reports", String(spend.reports)],
+    ["Avg / run", runs ? `$${(spend.costUsd / runs).toFixed(3)}` : "—"],
+    ["Pipeline", String(Object.keys(items).length)],
+  ];
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-right shadow-sm">
-      <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Claude spend</div>
-      <div className="text-xl font-semibold text-slate-900">${spend.costUsd.toFixed(2)}</div>
-      <div className="text-xs text-slate-500">
-        {spend.leads} lead{spend.leads === 1 ? "" : "s"} · {spend.reports} report{spend.reports === 1 ? "" : "s"}
-        {spend.leads + spend.reports > 0 && (
-          <>
-            {" · "}
-            <span>${(spend.costUsd / (spend.leads + spend.reports)).toFixed(3)} avg</span>
-            {" · "}
-            <button
-              type="button"
-              onClick={() => confirm("Reset the spend counter to $0?") && resetSpend()}
-              className="underline hover:text-slate-700"
-            >
-              reset
-            </button>
-          </>
-        )}
-      </div>
+    <div className="panel grid grid-cols-3 overflow-hidden sm:grid-cols-5 [&>div]:border-white/[0.06] sm:[&>div+div]:border-l">
+      {cells.map(([label, value]) => (
+        <div key={label} className={`px-4 py-3 ${label === "Avg / run" || label === "Pipeline" ? "hidden sm:block" : ""}`}>
+          <div className="label !text-[10px]">{label}</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-slate-100 tabular-nums">{value}</div>
+        </div>
+      ))}
+      {runs > 0 && (
+        <button
+          type="button"
+          onClick={() => confirm("Reset the spend counter to $0?") && resetSpend()}
+          className="col-span-full border-t border-white/[0.06] py-1 font-mono text-[10px] tracking-widest text-slate-500 uppercase hover:text-cyan-300"
+        >
+          reset counters
+        </button>
+      )}
     </div>
   );
 }

@@ -7,10 +7,12 @@ import { readNdjson } from "@/lib/searchEvents";
 import { recordSpend } from "@/lib/pipelineStore";
 import { LeadDetails } from "./LeadDetails";
 import { AgentLog } from "./AgentLog";
+import { ErrorNote } from "./Ui";
 
 export function SingleSite({ offer }: { offer: string }) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
+  const [startedAt, setStartedAt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [steps, setSteps] = useState<{ message: string }[]>([]);
   const [result, setResult] = useState<ResearchResult | null>(null);
@@ -18,6 +20,7 @@ export function SingleSite({ offer }: { offer: string }) {
   async function research(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setStartedAt(Date.now());
     setError(null);
     setResult(null);
     setSteps([]);
@@ -44,35 +47,32 @@ export function SingleSite({ offer }: { offer: string }) {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={research} className="flex gap-3">
-        <input
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="example-dog-grooming.com"
-          aria-label="Business website"
-          required
-          className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-200"
-        />
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded-lg bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800 disabled:opacity-60"
-        >
+      <form onSubmit={research} className="panel-live flex flex-wrap gap-3 p-4">
+        <div className="relative min-w-64 flex-1">
+          <span aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-mono text-cyan-400/70">
+            ›
+          </span>
+          <input
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="any-business-website.com"
+            aria-label="Business website"
+            required
+            className="field !pl-8 font-mono text-sm"
+          />
+        </div>
+        <button type="submit" disabled={loading} className="btn-primary">
           {loading ? "Researching…" : "Research lead"}
+          {!loading && <span aria-hidden>→</span>}
         </button>
       </form>
-      {loading && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="mb-3 text-sm font-medium text-slate-800">Agent working…</p>
-          <AgentLog steps={steps} running />
+      {(loading || (steps.length > 0 && !result)) && <AgentLog steps={steps} running={loading} startedAt={startedAt} />}
+      {error && <ErrorNote>{error}</ErrorNote>}
+      {result && (
+        <div className="rise">
+          <LeadDetails result={result} />
         </div>
       )}
-      {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
-          {error}
-        </div>
-      )}
-      {result && <LeadDetails result={result} />}
     </div>
   );
 }

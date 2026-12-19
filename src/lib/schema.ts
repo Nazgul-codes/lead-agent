@@ -1,19 +1,15 @@
 import { z } from "zod";
 
-export const BUSINESS_TYPES = [
-  "groomer",
-  "trainer",
-  "boarding",
-  "daycare",
-  "walker_or_sitter",
-  "veterinary",
-  "pet_store",
-  "other",
-] as const;
-
 export const LeadSchema = z.object({
   businessName: z.string().describe("Business name as shown on the site"),
-  businessTypes: z.array(z.enum(BUSINESS_TYPES)).describe("All categories that apply"),
+  industry: z
+    .string()
+    .describe("Broad industry in 1-3 words, e.g. 'Pet services', 'Dental', 'Home services', 'Restaurant', 'Legal'"),
+  businessCategory: z
+    .string()
+    .describe(
+      "What this business specifically is, in a short phrase, e.g. 'Dog groomer', 'Family dentist', 'HVAC contractor', 'Boarding and daycare'",
+    ),
   streetAddress: z
     .string()
     .nullable()
@@ -29,12 +25,12 @@ export const LeadSchema = z.object({
     .describe("Services offered. Only list what the pages actually mention."),
   priceTier: z
     .enum(["budget", "mid", "premium", "unknown"])
-    .describe("Overall price level relative to typical local pet businesses; 'unknown' if no prices are listed"),
+    .describe("Overall price level relative to similar businesses in its category; 'unknown' if no prices are listed"),
   onlineBooking: z.object({
     available: z.boolean().describe(
-        "True if customers can book, or send a booking or enrollment request, online without phoning or messaging: a scheduler, a booking-app link (MoeGo, Gingr, Acuity...), a client portal used for reservations, or a request/enrollment form. False if it is call, text or DM only.",
+        "True if customers can book, or send a booking or enrollment request, online without phoning or messaging: a scheduler, a booking-app link (Calendly, Acuity, OpenTable, Mindbody, Zocdoc...), a client portal used for reservations, or a request/enrollment form. False if it is call, text or DM only.",
       ),
-    method: z.string().nullable().describe("How booking works, e.g. 'MoeGo booking link', 'call or text only'"),
+    method: z.string().nullable().describe("How booking works, e.g. 'Calendly booking link', 'call or text only'"),
   }),
   contact: z.object({
     phone: z.string().nullable(),

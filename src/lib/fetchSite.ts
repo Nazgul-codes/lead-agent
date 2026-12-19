@@ -12,26 +12,50 @@ const MAX_CHARS_PER_PAGE = 15_000;
 
 // Pages most likely to hold contact details, prices, booking and services, best first.
 // Contact comes first: phone, email and address usually live there (eval: South Tampa Dog Walking).
+// Generic across industries: no hint is specific to one kind of business.
 const USEFUL_LINK_HINTS = [
   "contact",
   "pricing",
   "price",
   "rates",
+  "fees",
+  "cost",
+  "plans",
+  "menu",
+  "quote",
+  "estimate",
   "book",
   "appointment",
   "reserv",
   "schedul",
   "service",
-  "groom",
-  "train",
-  "board",
-  "daycare",
+  "treatment",
+  "program",
+  "location",
+  "hours",
   "about",
 ];
 
-// Third-party booking apps pet businesses commonly link to.
-const BOOKING_PLATFORMS =
-  /moego\.pet|gingrapp\.com|pawpartner\.com|petexec\.net|acuityscheduling\.com|\.as\.me|squareup\.com\/appointments|square\.site|myservicecalendar\.com|timetopet\.com|revelationpets\.com|petsitterplus|calendly\.com|vagaro\.com|booksy\.com|daysmart|propetware/i;
+// Third-party booking and reservation apps small businesses commonly link to.
+const BOOKING_PLATFORMS = new RegExp(
+  [
+    // general scheduling
+    "calendly\\.com", "acuityscheduling\\.com", "\\.as\\.me", "squareup\\.com/appointments", "square\\.site",
+    "setmore\\.com", "simplybook", "youcanbook\\.me", "schedulicity", "appointy", "tidycal\\.com",
+    // salons, spas, fitness
+    "vagaro\\.com", "booksy\\.com", "fresha\\.com", "glossgenius", "mindbodyonline\\.com", "mindbody\\.io", "boulevard",
+    // restaurants
+    "opentable\\.com", "resy\\.com", "exploretock\\.com", "toasttab\\.com", "sevenrooms\\.com", "yelp\\.com/reservations",
+    // health and dental
+    "zocdoc\\.com", "localmed", "nexhealth", "solutionreach",
+    // home services
+    "housecallpro\\.com", "getjobber\\.com", "clienthub\\.getjobber", "servicetitan", "workiz",
+    // pet services
+    "moego\\.pet", "gingrapp\\.com", "pawpartner\\.com", "petexec\\.net", "myservicecalendar\\.com", "timetopet\\.com",
+    "revelationpets\\.com", "petsitterplus", "daysmart", "propetware",
+  ].join("|"),
+  "i",
+);
 const BOOKING_WORDS = /\b(book|reserv|schedul|appointment|enroll)/i;
 
 export type FetchedPage = {

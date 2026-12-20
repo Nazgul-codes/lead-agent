@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import type { ResearchResult } from "./schema";
 import type { ReportResult } from "./reportSchema";
 import type { OutreachResult } from "./outreach";
+import type { MarketComparison } from "./compare";
 
 /**
  * Pipeline + spend tracking, saved in the browser (localStorage).
@@ -26,6 +27,8 @@ export type PipelineItem = {
   report: ReportResult | null;
   /** Latest outreach email draft (subject and body as the user last edited them). */
   outreach?: OutreachResult | null;
+  /** Snapshot of how the lead compared with the rest of its market search, taken when it was saved. */
+  comparison?: MarketComparison | null;
   stage: Stage;
   notes: string;
   addedAt: number;
@@ -104,7 +107,7 @@ export function leadKey(result: ResearchResult): string {
   }
 }
 
-export function addToPipeline(result: ResearchResult, report?: ReportResult | null) {
+export function addToPipeline(result: ResearchResult, report?: ReportResult | null, comparison?: MarketComparison | null) {
   const state = read();
   const key = leadKey(result);
   const existing = state.items[key];
@@ -114,8 +117,8 @@ export function addToPipeline(result: ResearchResult, report?: ReportResult | nu
     items: {
       ...state.items,
       [key]: existing
-        ? { ...existing, result, report: report ?? existing.report, updatedAt: now }
-        : { key, result, report: report ?? null, stage: "new", notes: "", addedAt: now, updatedAt: now },
+        ? { ...existing, result, report: report ?? existing.report, comparison: comparison ?? existing.comparison, updatedAt: now }
+        : { key, result, report: report ?? null, comparison: comparison ?? null, stage: "new", notes: "", addedAt: now, updatedAt: now },
     },
   });
 }

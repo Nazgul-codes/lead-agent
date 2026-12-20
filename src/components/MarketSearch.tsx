@@ -7,6 +7,7 @@ import type { ResearchResult } from "@/lib/schema";
 import { readNdjson, type SearchEvent } from "@/lib/searchEvents";
 import { recordSpend } from "@/lib/pipelineStore";
 import { LeadDetails } from "./LeadDetails";
+import { compareToMarket } from "@/lib/compare";
 import { Elapsed, ErrorNote, ScoreRing } from "./Ui";
 
 type Row = {
@@ -231,7 +232,13 @@ export function MarketSearch({ offer }: { offer: string }) {
                   </button>
                   {open && row.result && (
                     <div className="border-t border-white/[0.05] bg-black/20 px-5 py-5">
-                      <LeadDetails result={row.result} />
+                      <LeadDetails
+                        result={row.result}
+                        comparison={compareToMarket(
+                          row.result,
+                          rows.filter((r) => r !== row && r.status === "done" && r.result).map((r) => r.result!),
+                        )}
+                      />
                     </div>
                   )}
                 </li>

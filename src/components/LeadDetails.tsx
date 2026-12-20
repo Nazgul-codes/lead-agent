@@ -1,15 +1,19 @@
 "use client";
 
 import type { ResearchResult } from "@/lib/schema";
+import type { MarketComparison } from "@/lib/compare";
+import { MarketComparisonCard } from "./MarketComparison";
 import { addToPipeline, leadKey, usePipelineState, STAGE_LABELS } from "@/lib/pipelineStore";
 import { OpportunityReportSection } from "./OpportunityReport";
 import { OutreachSection } from "./OutreachDraft";
 import { AgentLog } from "./AgentLog";
 import { ScoreRing } from "./Ui";
 
-export function LeadDetails({ result }: { result: ResearchResult }) {
+export function LeadDetails({ result, comparison }: { result: ResearchResult; comparison?: MarketComparison | null }) {
   const lead = result.lead;
   const saved = usePipelineState().items[leadKey(result)];
+  // Live comparison while the search results are open; the saved snapshot once it's in the pipeline.
+  const compared = comparison ?? saved?.comparison ?? null;
   const priced = lead.services.filter((s) => s.price).length;
 
   return (
@@ -34,7 +38,7 @@ export function LeadDetails({ result }: { result: ResearchResult }) {
                 In pipeline · {STAGE_LABELS[saved.stage]}
               </span>
             ) : (
-              <button type="button" onClick={() => addToPipeline(result)} className="btn-ghost">
+              <button type="button" onClick={() => addToPipeline(result, null, compared)} className="btn-ghost">
                 + Add to pipeline
               </button>
             )}
@@ -70,7 +74,7 @@ export function LeadDetails({ result }: { result: ResearchResult }) {
               {lead.services.map((s, i) => (
                 <li key={i} className="flex justify-between gap-3 border-b border-dashed border-white/[0.06] pb-1.5 last:border-0">
                   <span className="text-slate-300">{s.name}</span>
-                  <span className="shrink-0 font-mono text-slate-400">{s.price ?? "—"}</span>
+                  <span className="max-w-[55%] text-right font-mono text-slate-400 [overflow-wrap:anywhere]">{s.price ?? "—"}</span>
                 </li>
               ))}
             </ul>
@@ -100,8 +104,10 @@ export function LeadDetails({ result }: { result: ResearchResult }) {
         </Card>
       </div>
 
+      {compared && <MarketComparisonCard comparison={compared} />}
+
       <OpportunityReportSection result={result} />
-      <OutreachSection result={result} />
+      <OutreachSection result={result} comparison={compared} />
 
       <details className="panel group text-sm text-slate-400">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3">

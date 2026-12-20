@@ -5,6 +5,9 @@ import { placeToContext } from "./research";
 import type { Lead } from "./schema";
 import type { PlaceResult } from "./places";
 import type { OpportunityReport } from "./reportSchema";
+import { comparisonToPrompt, type MarketComparison } from "./compare";
+
+export type ComparisonInput = Pick<MarketComparison, "peerCount" | "behind" | "ahead">;
 
 export const OutreachSchema = z.object({
   subject: z.string().describe("Plain, specific subject line under 60 characters. No clickbait, no ALL CAPS, no emoji."),
@@ -32,7 +35,9 @@ Write like a real person who looked at their website, not like a marketing tool.
 Rules:
 - Use only the facts you are given. Never invent details about the business, its owner, its customers, its results or its problems. If you aren't sure a fact is in the input, leave it out.
 - The facts were gathered by reading the site without running JavaScript, so a page that "looks empty", a form or scheduler that "isn't visible", or a captcha/verification message may just be content that loads by script. Never tell the owner a page, form, scheduler or widget is empty, missing, blank, broken or not loading.
-- No comparisons with other businesses ("more than most groomers offer", "not every shop is that upfront") and no guesses about why the business does something. You only know this one business.
+- Comparisons with other businesses are allowed only if a "Compared with..." section is given, and only using its statements, worded naturally (e.g. "most of the other groomers in your area let customers book online"). Never name the other businesses, never round "2 of 3" up to "all", and never invent other comparisons ("more than most groomers offer"). Without that section, make no comparisons at all.
+- Use at most one comparison, and only if it ties to what the sender offers. Don't pile on.
+- No guesses about why the business does something.
 - Prefer observations the business states itself: how booking works ("call to book", "email to enroll"), whether prices are listed, what services are offered. Those can't be wrong.
 - Open with one specific, true observation about this business (something on their site or listing), not a compliment template and not "I came across your website".
 - Connect that observation to what the sender offers, in one or two sentences. Describe a possible benefit, never a guaranteed result, and never invent statistics.
@@ -44,7 +49,12 @@ Rules:
 - End with the sign-off exactly as given.`;
 
 /** Everything the writer is allowed to draw on, as one block of text. Also what an eval judge checks claims against. */
-export function factsToPrompt(lead: Lead, place: PlaceResult | null, report: OpportunityReport | null): string {
+export function factsToPrompt(
+  lead: Lead,
+  place: PlaceResult | null,
+  report: OpportunityReport | null,
+  comparison: ComparisonInput | null = null,
+): string {
   const facts = {
     businessName: lead.businessName,
     businessCategory: lead.businessCategory,
@@ -64,6 +74,7 @@ export function factsToPrompt(lead: Lead, place: PlaceResult | null, report: Opp
           .map((r) => `- ${r.title}. Evidence: ${r.evidence}`)
           .join("\n")}`
       : "",
+    comparison ? comparisonToPrompt(comparison) : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -75,9 +86,10 @@ export async function generateOutreach(input: {
   senderName: string;
   place: PlaceResult | null;
   report: OpportunityReport | null;
+  comparison?: ComparisonInput | null;
 }): Promise<OutreachResult> {
   const started = Date.now();
-  const factsText = factsToPrompt(input.lead, input.place, input.report);
+  const factsText = factsToPrompt(input.lead, input.place, input.report, input.comparison ?? null);
   const signOff = input.senderName.trim() || "[Your name]";
 
   const response = await client.beta.messages.parse({

@@ -24,6 +24,11 @@ const Body = z.object({
   senderName: z.string().max(80).optional(),
   place: PlaceShape.nullable().optional(),
   report: ReportSchema.nullable().optional(),
+  /** Computed comparison with the rest of the market search (see lib/compare.ts). */
+  comparison: z
+    .object({ peerCount: z.number().int().min(1).max(50), behind: z.array(z.string().max(300)).max(10), ahead: z.array(z.string().max(300)).max(10) })
+    .nullable()
+    .optional(),
   /** Evals set this to get back the facts the email was written from. */
   includeFacts: z.boolean().optional(),
 });
@@ -36,13 +41,14 @@ export async function POST(request: Request) {
   const blocked = guard(request, 1);
   if (blocked) return blocked;
   try {
-    const { lead, offer, senderName, place, report, includeFacts } = parsed.data;
+    const { lead, offer, senderName, place, report, comparison, includeFacts } = parsed.data;
     const { factsText, ...result } = await generateOutreach({
       lead,
       offer: offer?.trim() || DEFAULT_OFFER,
       senderName: senderName ?? "",
       place: place ?? null,
       report: report ?? null,
+      comparison: comparison ?? null,
     });
     return Response.json(includeFacts ? { ...result, factsText } : result);
   } catch (err) {

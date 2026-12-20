@@ -31,6 +31,7 @@ Running live research needs an access code (to protect API spend); ask me for on
 | **Fit score** | 0-100 with written reasons and evidence, so you can see *why* a lead ranks high |
 | **AI Opportunity Report** | 3-5 evidence-backed recommendations, hours saved per week, monthly cost, difficulty, first step, questions for the owner. Printable. |
 | **Live agent view** | Each step streams to the UI as it happens ("Reading /pricing", "Scored 80/100") |
+| **Market comparison** | Each lead vs the rest of its search: rating, reviews, online booking, listed prices, website score, plus plain "behind" and "ahead" statements. Computed in code, saved with pipeline leads. |
 | **Outreach email** | A first cold email that opens with a true detail from the business's own site and ties it to your offer. Editable, copy or open in your mail app. The agent drafts; you send. |
 | **Pipeline** | New → Contacted → Replied → Won/Lost board with notes, saved in the browser |
 | **Cost meter** | Real Claude spend per lead and per report, computed from token usage |
@@ -70,6 +71,9 @@ a lead), cheap and predictable, which matters when you run it over 50 businesses
 - **A careful fetcher** (`src/lib/fetchSite.ts`): respects robots.txt, uses an honest user agent,
   blocks private and internal addresses (SSRF protection, re-checked on every redirect), and caps size
   and time. Pages are ranked by how likely they are to hold contact details, prices and booking.
+- **Code for counting, AI for judgment.** The market comparison ("3 of 4 others take bookings online")
+  is computed in `src/lib/compare.ts`, unit-tested (`npm test`), and handed to the email writer as the
+  only comparisons it may make, without naming competitors. A model could only get the counting wrong.
 - **Streaming progress** over NDJSON, so a 10-business search shows live progress instead of a spinner.
 - **Graceful failure.** A failed site doesn't sink a search, refusals and cut-off answers are caught
   explicitly, and every error is shown in plain language.
@@ -127,6 +131,10 @@ is supported, whether it's specific to this business, tied to the offer, respect
 | **All checks passed** (20 emails) | 14/20* | 16/20 | **20/20** |
 | Grounded | 19/20* | 17/20 | **20/20** |
 | No false alarms | 15/20* | 20/20 | **20/20** |
+
+With **market comparisons** added (each business compared with the others from its city in the eval set,
+as a market search would): 19/20 passed every check. Every comparison an email made matched its computed
+statement, none named a competitor (checked in code), and the one miss was an email with two asks.
 
 \* v1 first scored a perfect 20/20. Reading the emails by hand showed the judge was too lenient: 4 told the
 owner a booking page or form was "empty" or "broken". The agent reads sites without running JavaScript, so

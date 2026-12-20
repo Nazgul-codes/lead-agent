@@ -49,8 +49,9 @@ Demo market: pet businesses (groomers, trainers, boarding, daycare, sitters).
 - Done: GitHub repo, Vercel deploy with access code and hourly limit, README with evals.
 - Left: record the demo video.
 
-## Milestone 6: Any industry, new look, cheaper, outreach (done)
+## Milestone 6: Any industry, new look, cheaper, outreach, comparison (done)
 - Multi-industry: free-text industry + category, industry-neutral prompts and page picking, 40+ booking platforms.
 - Redesign: dark live-console UI (status bar, telemetry strip, score gauges, streaming log, live topographic background).
 - Model swap: lead research on Claude Haiku 5.5 after the fact eval scored 100% (vs 99.2% on Opus) at ~1/40th the cost.
 - Outreach email drafts: grounded first email per lead (Opus 5.5), 20/20 on a judge + code eval after fixing judge leniency.
+- Market comparison: each lead vs the rest of its search, computed in code (15 unit tests) and used by outreach drafts; 19/20 on the outreach eval with comparisons.

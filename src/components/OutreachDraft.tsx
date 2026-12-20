@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { getStored, OFFER_KEY, postJson, SENDER_KEY } from "@/lib/apiClient";
 import type { ResearchResult } from "@/lib/schema";
 import type { OutreachResult } from "@/lib/outreach";
+import type { MarketComparison } from "@/lib/compare";
 import { leadKey, recordSpend, updateItem, usePipelineState } from "@/lib/pipelineStore";
 import { Elapsed, ErrorNote } from "./Ui";
 
 /** Writes a first cold email from the lead's facts. It only drafts: the user reviews, edits and sends it themselves. */
-export function OutreachSection({ result }: { result: ResearchResult }) {
+export function OutreachSection({ result, comparison }: { result: ResearchResult; comparison?: MarketComparison | null }) {
   const key = leadKey(result);
   const saved = usePipelineState().items[key];
   const [fresh, setFresh] = useState<OutreachResult | null>(null);
@@ -40,6 +41,7 @@ export function OutreachSection({ result }: { result: ResearchResult }) {
         lead: result.lead,
         place: result.place,
         report: saved?.report?.report ?? null,
+        comparison: comparison ? { peerCount: comparison.peerCount, behind: comparison.behind, ahead: comparison.ahead } : null,
         offer: getStored(OFFER_KEY),
         senderName: sender,
       });

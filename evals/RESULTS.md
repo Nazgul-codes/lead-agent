@@ -185,3 +185,27 @@ Results in `.claude/hillclimb/outreach-quality/`.
 
 Caveats: rules were tuned on these 20 businesses; the judge is a model and was inconsistent on one borderline
 case (a quoted form-setup error), which the judge prompt now addresses explicitly.
+
+## Outreach emails with market comparisons
+
+`--with-peers` compares each business with the other eval businesses from its city (18 of 20 have
+local peers; Phoenix and Tampa act as no-comparison controls), using the same code as the app
+(`src/lib/compare.ts`, 15 unit tests). The judge treats every comparison as a claim that must match a
+computed statement; code checks that no competitor is named. Results in `outreach-quality/peers-v1`.
+
+| | Result |
+|---|---|
+| All checks passed | **19/20** |
+| Grounded (incl. comparisons) | 20/20 |
+| Named a competitor | 0/20 |
+| One clear ask | 19/20 (Barkin' Creek made two asks; no comparison involved) |
+| Cost | $0.52 total, $0.016 per draft |
+
+Read by hand: 6 emails used a comparison, each matching its statement ("both other trainers that came up
+in my search show theirs", "the other groomers... all list their prices"); the rest left it out when it
+didn't fit the pitch, as the prompt asks. Emails call the peers "groomers" or "trainers" while the
+statements say "businesses"; in the app all peers come from one search, so that holds.
+
+Writing the comparison sentences in code surfaced grammar edge cases before any model saw them
+("1 of the 1 other business", "3 of the 3"); they now read "The other business...", "Both other...",
+"All 3 other...", covered by tests.

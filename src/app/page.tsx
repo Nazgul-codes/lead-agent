@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MarketSearch } from "@/components/MarketSearch";
 import { SingleSite } from "@/components/SingleSite";
 import { Pipeline } from "@/components/Pipeline";
@@ -8,6 +8,7 @@ import { CostMeter } from "@/components/CostMeter";
 import { AccessCode } from "@/components/AccessCode";
 import { useNow } from "@/components/Ui";
 import { usePipelineState } from "@/lib/pipelineStore";
+import { OFFER_KEY } from "@/lib/apiClient";
 
 const DEFAULT_OFFER = "Website refresh, online booking setup, and local marketing for small businesses";
 
@@ -16,6 +17,8 @@ type Mode = "market" | "single" | "pipeline";
 export default function Home() {
   const [mode, setMode] = useState<Mode>("market");
   const [offer, setOffer] = useState(DEFAULT_OFFER);
+  // Outreach drafts (deep inside lead views) read the current offer from here.
+  useEffect(() => localStorage.setItem(OFFER_KEY, offer), [offer]);
   const pipelineCount = Object.keys(usePipelineState().items).length;
 
   const tabs: [Mode, string, string][] = [

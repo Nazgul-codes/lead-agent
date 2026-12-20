@@ -3,6 +3,7 @@
 import type { ResearchResult } from "@/lib/schema";
 import { addToPipeline, leadKey, usePipelineState, STAGE_LABELS } from "@/lib/pipelineStore";
 import { OpportunityReportSection } from "./OpportunityReport";
+import { OutreachSection } from "./OutreachDraft";
 import { AgentLog } from "./AgentLog";
 import { ScoreRing } from "./Ui";
 
@@ -100,6 +101,7 @@ export function LeadDetails({ result }: { result: ResearchResult }) {
       </div>
 
       <OpportunityReportSection result={result} />
+      <OutreachSection result={result} />
 
       <details className="panel group text-sm text-slate-400">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3">

@@ -158,3 +158,30 @@ Every failure in the first Haiku run was read by hand:
 
 Caveats: the fixes were tuned on this set, so 100% is an upper bound for unseen sites. Fit scores vary more
 on Haiku (7.9-point average spread between runs vs 3.2 on Opus). Reports stay on Opus 5.5.
+
+## Outreach email drafts
+
+20 drafts, one per business, written by Claude Opus 5.5 from the leads saved in `lead-facts/haiku-v2`.
+Code checks format; Claude Sonnet 5.5 judges each claim against the exact facts the writer saw.
+Results in `.claude/hillclimb/outreach-quality/`.
+
+| Run | All checks passed | Notes |
+|---|---|---|
+| v1 | 20/20 → **14/20** after re-grading | Judge too lenient; see below |
+| v2 | 16/20 | False alarms fixed; 3 competitor comparisons/guesses, 1 grader false negative |
+| v3 | **20/20** | Hand-checked the four former false-alarm cases |
+
+- **v1:** the judge passed everything. Reading all 20 by hand found 4 emails telling the owner a booking
+  page or form was empty or broken (Fluff 'n' Buff, Barkin' Creek, Paws R Us, Laurel Oak). The site reader
+  doesn't run JavaScript, so script-loaded widgets look missing. Added a "no false alarms" judge check and
+  re-graded v1 with it (`v1-rejudged`): it caught all 4, plus a cautious one (TLC) and one general claim (Purrr).
+- **Fixes:** the email prompt forbids claiming anything is empty, missing or broken, and prefers what the
+  business states itself. The research prompt now warns about script-loaded content too; that cut such
+  website issues from 15 to 10 across 40 runs (most of the rest are hedged), so the email rule is the real guard.
+- **v2 → v3:** two emails compared the business with competitors ("not every groomer is that upfront") and one
+  guessed a reason for a policy. Added a rule against both. A "!" failure came from a real class name
+  ("COME! The Best Recall Class"); the grader now allows punctuation copied from the facts.
+- The fact eval re-run after the research-prompt change (`haiku-v3`) stayed at 100%.
+
+Caveats: rules were tuned on these 20 businesses; the judge is a model and was inconsistent on one borderline
+case (a quoted form-setup error), which the judge prompt now addresses explicitly.

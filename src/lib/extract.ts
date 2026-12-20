@@ -28,6 +28,10 @@ You get the text of a few pages from one business's website and a description of
 Fill in the schema using only what the pages show. Never invent prices, phone numbers, emails or services.
 If something isn't on the pages, use null, an empty list, or "unknown".
 
+The pages were read without running JavaScript. Booking widgets, schedulers, forms, maps, galleries and
+captchas often load by script, so a page can look empty, a form can look missing, or "verify you are human"
+text can appear when everything works fine in a browser. Never report those as website issues or opportunities.
+
 Scoring the lead (fitScore, 0-100) against the seller's offer:
 - High (70-100): clear, specific gaps the offer fixes (e.g. no online booking, dated or broken site, no prices listed), and the business looks active and established enough to pay.
 - Medium (40-69): some gaps, or the business is good but already fairly polished.

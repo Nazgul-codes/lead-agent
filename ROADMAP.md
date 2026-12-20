@@ -46,8 +46,11 @@ Demo market: pet businesses (groomers, trainers, boarding, daycare, sitters).
 
 ## Milestone 5: Ship it (in progress)
 - Done: portfolio README with architecture diagram and the 'what broke' write-up; demo video script (docs/DEMO-SCRIPT.md); spend protection for a public demo (access code + per-visitor hourly limit, tested on a production build).
-- Left: git repo + GitHub, deploy, record the video.
-- Deploy to a live URL (API keys in the host's secret settings).
-- README with architecture diagram.
-- 2-3 minute screen-recorded demo (no camera).
-- "What broke and how I fixed it" write-up.
+- Done: GitHub repo, Vercel deploy with access code and hourly limit, README with evals.
+- Left: record the demo video.
+
+## Milestone 6: Any industry, new look, cheaper, outreach (done)
+- Multi-industry: free-text industry + category, industry-neutral prompts and page picking, 40+ booking platforms.
+- Redesign: dark live-console UI (status bar, telemetry strip, score gauges, streaming log, live topographic background).
+- Model swap: lead research on Claude Haiku 5.5 after the fact eval scored 100% (vs 99.2% on Opus) at ~1/40th the cost.
+- Outreach email drafts: grounded first email per lead (Opus 5.5), 20/20 on a judge + code eval after fixing judge leniency.

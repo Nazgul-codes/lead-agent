@@ -18,3 +18,15 @@ export function postJson(url: string, body: unknown, signal?: AbortSignal): Prom
   if (code) headers["x-access-code"] = code;
   return fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
 }
+
+/** The "What you're selling" text, kept in localStorage so outreach drafts can use it. */
+export const OFFER_KEY = "lead-agent:offer";
+export const SENDER_KEY = "lead-agent:sender-name";
+
+export function getStored(key: string): string {
+  try {
+    return localStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}

@@ -31,10 +31,11 @@ Running live research needs an access code (to protect API spend); ask me for on
 | **Fit score** | 0-100 with written reasons and evidence, so you can see *why* a lead ranks high |
 | **AI Opportunity Report** | 3-5 evidence-backed recommendations, hours saved per week, monthly cost, difficulty, first step, questions for the owner. Printable. |
 | **Live agent view** | Each step streams to the UI as it happens ("Reading /pricing", "Scored 80/100") |
+| **Outreach email** | A first cold email that opens with a true detail from the business's own site and ties it to your offer. Editable, copy or open in your mail app. The agent drafts; you send. |
 | **Pipeline** | New → Contacted → Replied → Won/Lost board with notes, saved in the browser |
 | **Cost meter** | Real Claude spend per lead and per report, computed from token usage |
 
-Typical cost: **about $0.002 per lead** (Claude Haiku 5.5) and **$0.10-0.15 per report** (Claude Opus 5.5).
+Typical cost: **about $0.002 per lead** (Claude Haiku 5.5), **$0.10-0.15 per report** and **about $0.015 per email draft** (Claude Opus 5.5).
 
 ## How it works
 
@@ -116,9 +117,27 @@ and are the numbers realistic?
 | Evidence real | 89.2% | 88.6% |
 | Not already solved | 100% | 100% |
 
+### 3. Outreach emails (judge model + code checks)
+Each draft is graded against the exact facts the writer saw. Code checks the format (length, subject,
+sign-off, no links or exclamation marks); Claude Sonnet 5.5 judges whether every claim about the business
+is supported, whether it's specific to this business, tied to the offer, respectful, with one clear ask.
+
+| | v1 | v2 | v3 |
+|---|---|---|---|
+| **All checks passed** (20 emails) | 14/20* | 16/20 | **20/20** |
+| Grounded | 19/20* | 17/20 | **20/20** |
+| No false alarms | 15/20* | 20/20 | **20/20** |
+
+\* v1 first scored a perfect 20/20. Reading the emails by hand showed the judge was too lenient: 4 told the
+owner a booking page or form was "empty" or "broken". The agent reads sites without running JavaScript, so
+script-loaded widgets look missing when they work fine. I added a "no false alarms" check to the judge,
+re-graded v1 with it (it caught all 4), then fixed the writer: no claims that something is broken, prefer
+what the business states itself, no comparisons with competitors.
+
 Run them yourself (dev server running):
 ```bash
-node scripts/run-eval.mjs                                  # fact accuracy, ~$2
+node scripts/run-eval.mjs                                  # fact accuracy, ~$0.05
+node --env-file=.env.local scripts/run-outreach-eval.mjs   # outreach emails, ~$0.50
 node --env-file=.env.local scripts/run-report-eval.mjs     # report quality, ~$2.60
 ```
 
@@ -147,6 +166,9 @@ Every failure was read by hand, not just counted. Most of the interesting bugs w
    *Fix:* a rule to never state counts the model didn't actually count.
 8. **Missing API key gave a generic 500.** The SDK throws a different error class for missing
    credentials than for invalid ones. *Fix:* handle both, with a clear message.
+9. **The judge said 100%, and it was wrong.** The first outreach eval passed every email. Reading them
+   showed 4 told owners their booking page or form was broken, an artifact of reading sites without running
+   JavaScript. Lesson: a perfect score on a first run is a reason to read the outputs, not to celebrate.
 
 **Still open:** report evidence sits at about 89%. The remaining issues are small overstatements
 ("no price shown" when one is). The next experiment is having the writer check each claim against the

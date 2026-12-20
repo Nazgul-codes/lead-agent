@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { ResearchResult } from "./schema";
 import type { ReportResult } from "./reportSchema";
+import type { OutreachResult } from "./outreach";
 
 /**
  * Pipeline + spend tracking, saved in the browser (localStorage).
@@ -23,6 +24,8 @@ export type PipelineItem = {
   key: string;
   result: ResearchResult;
   report: ReportResult | null;
+  /** Latest outreach email draft (subject and body as the user last edited them). */
+  outreach?: OutreachResult | null;
   stage: Stage;
   notes: string;
   addedAt: number;
@@ -117,7 +120,7 @@ export function addToPipeline(result: ResearchResult, report?: ReportResult | nu
   });
 }
 
-export function updateItem(key: string, patch: Partial<Pick<PipelineItem, "stage" | "notes" | "report">>) {
+export function updateItem(key: string, patch: Partial<Pick<PipelineItem, "stage" | "notes" | "report" | "outreach">>) {
   const state = read();
   const item = state.items[key];
   if (!item) return;
@@ -131,7 +134,8 @@ export function removeItem(key: string) {
   write({ ...state, items });
 }
 
-export function recordSpend(kind: "lead" | "report", costUsd: number) {
+/** Adds to the spend meter. Outreach drafts add cost only; they aren't counted as leads or reports. */
+export function recordSpend(kind: "lead" | "report" | "outreach", costUsd: number) {
   const state = read();
   write({
     ...state,

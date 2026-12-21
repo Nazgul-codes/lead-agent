@@ -43,3 +43,7 @@ next-env.d.ts
 
 # eval run outputs (summaries live in evals/RESULTS.md)
 .claude/
+
+# Demo video recording
+docs/demo/frames/
+docs/demo/*.mp4

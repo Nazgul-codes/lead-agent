@@ -47,7 +47,7 @@ Demo market: pet businesses (groomers, trainers, boarding, daycare, sitters).
 ## Milestone 5: Ship it (in progress)
 - Done: portfolio README with architecture diagram and the 'what broke' write-up; demo video script (docs/DEMO-SCRIPT.md); spend protection for a public demo (access code + per-visitor hourly limit, tested on a production build).
 - Done: GitHub repo, Vercel deploy with access code and hourly limit, README with evals.
-- Left: record the demo video.
+- Demo video: recorded with `scripts/record-demo.mjs` (drives the real app in Edge, captions, cuts the waits).
 
 ## Milestone 6: Any industry, new look, cheaper, outreach, comparison (done)
 - Multi-industry: free-text industry + category, industry-neutral prompts and page picking, 40+ booking platforms.

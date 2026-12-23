@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --no-warnings scripts/test-compare.mjs"
+    "test": "node --no-warnings scripts/test-compare.mjs && node --no-warnings scripts/test-hubspot.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

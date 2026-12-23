@@ -55,3 +55,4 @@ Demo market: pet businesses (groomers, trainers, boarding, daycare, sitters).
 - Model swap: lead research on Claude Haiku 5.5 after the fact eval scored 100% (vs 99.2% on Opus) at ~1/40th the cost.
 - Outreach email drafts: grounded first email per lead (Opus 5.5), 20/20 on a judge + code eval after fixing judge leniency.
 - Market comparison: each lead vs the rest of its search, computed in code (15 unit tests) and used by outreach drafts; 19/20 on the outreach eval with comparisons.
+- HubSpot sync: company + contact + note through the 2026-09 CRM API, custom fit-score fields, no duplicates on re-send (tested on a live account).

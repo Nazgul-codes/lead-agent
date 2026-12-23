@@ -29,6 +29,8 @@ export type PipelineItem = {
   outreach?: OutreachResult | null;
   /** Snapshot of how the lead compared with the rest of its market search, taken when it was saved. */
   comparison?: MarketComparison | null;
+  /** Where this lead lives in HubSpot after "Send to HubSpot". */
+  hubspot?: { companyId: string; contactId: string | null; noteId: string; url: string | null; syncedAt: number } | null;
   stage: Stage;
   notes: string;
   addedAt: number;
@@ -123,7 +125,7 @@ export function addToPipeline(result: ResearchResult, report?: ReportResult | nu
   });
 }
 
-export function updateItem(key: string, patch: Partial<Pick<PipelineItem, "stage" | "notes" | "report" | "outreach">>) {
+export function updateItem(key: string, patch: Partial<Pick<PipelineItem, "stage" | "notes" | "report" | "outreach" | "hubspot">>) {
   const state = read();
   const item = state.items[key];
   if (!item) return;

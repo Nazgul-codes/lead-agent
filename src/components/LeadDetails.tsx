@@ -8,6 +8,7 @@ import { OpportunityReportSection } from "./OpportunityReport";
 import { OutreachSection } from "./OutreachDraft";
 import { AgentLog } from "./AgentLog";
 import { ScoreRing } from "./Ui";
+import { HubSpotButton } from "./HubSpotButton";
 
 export function LeadDetails({ result, comparison }: { result: ResearchResult; comparison?: MarketComparison | null }) {
   const lead = result.lead;
@@ -31,7 +32,7 @@ export function LeadDetails({ result, comparison }: { result: ResearchResult; co
             {lead.streetAddress ?? lead.location ?? "Location not listed"}
           </p>
           <p className="mt-4 leading-relaxed text-slate-300">{lead.fitReason}</p>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             {saved ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs text-emerald-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -42,6 +43,7 @@ export function LeadDetails({ result, comparison }: { result: ResearchResult; co
                 + Add to pipeline
               </button>
             )}
+            <HubSpotButton result={result} comparison={compared} />
           </div>
         </div>
         <ScoreRing score={lead.fitScore} size={112} label="fit score" />

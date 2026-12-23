@@ -34,6 +34,7 @@ Running live research needs an access code (to protect API spend); ask me for on
 | **Market comparison** | Each lead vs the rest of its search: rating, reviews, online booking, listed prices, website score, plus plain "behind" and "ahead" statements. Computed in code, saved with pipeline leads. |
 | **Outreach email** | A first cold email that opens with a true detail from the business's own site and ties it to your offer. Editable, copy or open in your mail app. The agent drafts; you send. |
 | **Pipeline** | New → Contacted → Replied → Won/Lost board with notes, saved in the browser |
+| **HubSpot sync** | Sends a lead to HubSpot as a company, a contact (when the site lists an email) and one note with the score, evidence, report and draft email. Matches on website domain and remembers record IDs, so sending again updates instead of duplicating. |
 | **Cost meter** | Real Claude spend per lead and per report, computed from token usage |
 
 Typical cost: **about $0.002 per lead** (Claude Haiku 5.5), **$0.10-0.15 per report** and **about $0.015 per email draft** (Claude Opus 5.5).
@@ -196,6 +197,7 @@ npm run dev
 |---|---|
 | `ANTHROPIC_API_KEY` | [Claude Console](https://platform.claude.com) → API keys |
 | `GOOGLE_PLACES_API_KEY` | Google Cloud Console → enable **Places API (New)** → Credentials. Only needed for market search; single-website research works without it. |
+| `HUBSPOT_ACCESS_TOKEN` | Optional. HubSpot → Development → Keys → Service keys. Scopes: `crm.objects.companies.read`, `crm.objects.companies.write`, `crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.schemas.companies.write`. The button is hidden without it. |
 
 ## Interface
 A dark "live console" UI: streaming agent logs with a blinking cursor, animated score gauges, a scanning
